@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-br" style="scroll-behavior: smooth;">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luan Moreno - Analista de Dados</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="refletor"></div>
+
+  <header class="cabecalho">
+    <div class="cabecalho-conteudo" style="justify-content: center;">
+      <div class="cabecalho-direita">
+
+        <nav class="menu-topo">
+          <ul style="align-items: center;">
+            <li><a href="#sobre" class="ativo">Sobre</a></li>
+            <li><a href="#projetos">Projetos</a></li>
+            <li><a href="#experiencia">Experiência</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="conteudo-centralizado">
+
+    <section id="sobre" class="secao">
+      <div class="bloco-apresentacao">
+        <img src="profile.jpg" alt="Foto Luan Moreno">
+        <div class="texto-apresentacao">
+          <h2>Olá! Eu sou Luan.</h2>
+
+          <p><strong>Analista de Dados</strong> formado em Ciência da Computação, com experiência em consultoria na
+            Alvarez & Marsal.</p>
+
+          <p>Trabalho com dados desde a extração e tratamento utilizando <strong>Excel</strong> e <strong>SQL</strong>,
+            passando por análise com <strong>Python e suas bibliotecas</strong>, até a construção de dashboards em
+            <strong>Power BI</strong>.
+          </p>
+
+          <p><em>"Sem dados, você é apenas mais uma pessoa com uma opinião."</em><br>— W. Edwards Deming</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="habilidades" class="secao">
+      <h3 class="titulo-secao" style="text-align: center; margin-bottom: 20px;">Habilidades Técnicas</h3>
+
+      <div style="display: flex; justify-content: center; gap: 45px; flex-wrap: wrap; margin-top: 30px;">
+        <div class="item-habilidade" style="text-align: center; padding: 10px; transition: transform 0.2s;">
+          <img src="https://cdn-icons-png.flaticon.com/512/732/732220.png" alt="Excel"
+            style="width: 60px; height: 60px; margin-bottom: 12px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.4));">
+          <h4 style="color: var(--text-main); font-size: 1.1rem; margin: 0; font-weight: 600;">Excel</h4>
+        </div>
+
+        <div class="item-habilidade" style="text-align: center; padding: 10px; transition: transform 0.2s;">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/c/cf/New_Power_BI_Logo.svg" alt="Power BI"
+            style="width: 60px; height: 60px; margin-bottom: 12px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.4));">
+          <h4 style="color: var(--text-main); font-size: 1.1rem; margin: 0; font-weight: 600;">Power BI</h4>
+        </div>
+
+        <div class="item-habilidade" style="text-align: center; padding: 10px; transition: transform 0.2s;">
+          <img src="https://cdn-icons-png.flaticon.com/512/5968/5968350.png" alt="Python"
+            style="width: 60px; height: 60px; margin-bottom: 12px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.4));">
+          <h4 style="color: var(--text-main); font-size: 1.1rem; margin: 0; font-weight: 600;">Python</h4>
+        </div>
+
+        <div class="item-habilidade" style="text-align: center; padding: 10px; transition: transform 0.2s;">
+          <img src="https://cdn-icons-png.flaticon.com/512/5968/5968313.png" alt="MySQL"
+            style="width: 60px; height: 60px; margin-bottom: 12px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.4));">
+          <h4 style="color: var(--text-main); font-size: 1.1rem; margin: 0; font-weight: 600;">MySQL</h4>
+        </div>
+      </div>
+    </section>
+
+    <section id="projetos" class="secao">
+      <h3 class="titulo-secao" style="text-align: center; margin-bottom: 20px;">Projetos em Destaque</h3>
+      <div class="carrossel-wrapper">
+        <div class="carrossel-container">
+          <button class="botao-carrossel anterior" aria-label="Anterior" onclick="rolarCarrossel(-1)">&#10094;</button>
+          <div class="projetos carrossel" id="carrossel-projetos">
+
+            <div class="cartao layout-horizontal">
+              <div class="imagem-cartao">
+                <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=800&q=80"
+                  alt="Análise de Redes Sociais">
+              </div>
+              <div class="texto-cartao" style="padding-bottom: 20px;">
+                <h3>Análise de Emoções em Redes Sociais</h3>
+                <div class="etiquetas">
+                  <span class="etiqueta">Power BI</span>
+                  <span class="etiqueta">DAX</span>
+                  <span class="etiqueta">NLP</span>
+                </div>
+                <p>Dashboard de análise de sentimentos e emoções em publicações de redes sociais, com classificação por perfil demográfico dos usuários.</p>
+                <ul style="margin-bottom: 30px;">
+                  <li>Modelo de classificação de emoções aplicado a dados reais de usuários</li>
+                </ul>
+                <a href="https://github.com/Luan-Moreno/Repositorio-Praticas-Ciencia-de-Dados/tree/main/Pr%C3%A1ticas%20de%20Power%20BI" class="botao-projeto etiqueta-primaria" target="_blank">Acessar Dashboard</a>
+              </div>
+            </div>
+
+            <div class="cartao layout-horizontal">
+              <div class="imagem-cartao">
+                <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=800&q=80"
+                  alt="Dashboard Livraria">
+              </div>
+              <div class="texto-cartao">
+                <h3>Dashboard Comercial para Livraria</h3>
+                <div class="etiquetas">
+                  <span class="etiqueta">Power BI</span>
+                  <span class="etiqueta">DAX</span>
+                  <span class="etiqueta">Power Query</span>
+                </div>
+                <p>Visão completa da operação de uma livraria, integrando dados de vendas, catálogo, clientes e acessos ao site em um único painel.</p>
+                <ul style="margin-bottom: 30px;">
+                   <li>Análise de funil completo: do acesso ao site até a conversão em venda</li>
+                </ul>
+                <a href="https://github.com/Luan-Moreno/Repositorio-Praticas-Ciencia-de-Dados/tree/main/Pr%C3%A1ticas%20de%20Power%20BI" class="botao-projeto etiqueta-primaria" target="_blank">Acessar Dashboard</a>
+              </div>
+            </div>
+
+            <div class="cartao layout-horizontal">
+              <div class="imagem-cartao">
+                <img src="https://images.unsplash.com/photo-1545262810-77515befe149?auto=format&fit=crop&w=800&q=80"
+                  alt="Histórico de Combustíveis">
+              </div>
+              <div class="texto-cartao">
+                <h3>Estudo Histórico de Combustíveis no Brasil</h3>
+                <div class="etiquetas">
+                  <span class="etiqueta">Power BI</span>
+                  <span class="etiqueta">DAX</span>
+                  <span class="etiqueta">Power Query</span>
+                </div>
+                <p>Análise histórica dos preços de combustíveis no Brasil entre 2013 e 2020, com comparativo entre preço de distribuição, revenda e margem média.</p>
+                <ul style="margin-bottom: 30px;">
+                  <li>Série histórica de 12 anos com análise de variação de preço por produto e período</li>
+                </ul>
+                <a href="https://github.com/Luan-Moreno/Repositorio-Praticas-Ciencia-de-Dados/tree/main/Pr%C3%A1ticas%20de%20Power%20BI" class="botao-projeto etiqueta-primaria" target="_blank">Acessar Dashboard</a>
+              </div>
+            </div>
+
+          </div>
+          <button class="botao-carrossel proximo" aria-label="Próximo" onclick="rolarCarrossel(1)">&#10095;</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="experiencia" class="secao">
+      <h3 class="titulo-secao" style="text-align: center; margin-bottom: 20px;">Experiência Profissional</h3>
+      <div class="redes-sociais-topo">
+        <a href="https://drive.google.com/file/d/19PQZn362uXcPS1qLpFbBg-ig1wTP2wyT/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+          <img src="https://cdn-icons-png.flaticon.com/512/2991/2991108.png" alt="currículo" class="icone-invertido" style="width: 30px; filter: grayscale(100%)">
+        </a>
+      </div>
+
+      <div class="emprego">
+        <div class="emprego-cabecalho">
+          <div class="emprego-empresa">Beneficência Portuguesa</div>
+          <div class="emprego-data">Mai/2026 - Atualmente</div>
+        </div>
+        <div class="emprego-cargo">Analista de Dados</div>
+        <ul>
+          <li>Atuo como Analista de Dados no <strong>Hospital Beneficência Portuguesa de Ribeirão Preto</strong>, integrando um time de BI em estruturação, com comunicação direta com múltiplos setores hospitalares.</li>
+          <li>Responsável pela extração e consolidação de dados provenientes de <strong>sistemas legados ERP</strong>, realizando o alinhamento de expectativas com as áreas de negócio para garantir entregas aderentes às necessidades operacionais</li>
+          <li>Desenvolvo e mantenho <strong>dashboards executivos no Power BI</strong>, assegurando a disponibilidade de indicadores atualizados para suporte à tomada de decisão</li>
+          <li>Automatizei a extração de relatórios de sistemas web utilizando <strong>Python</strong> e <strong>Playwright</strong>, eliminando <strong>horas</strong> de trabalho manual repetitivo no processo de coleta de dados</li>
+          <li>Realizo consultas complexas em bancos de dados relacionais com foco em <strong>PostgreSQL</strong> e <strong>SQL Server</strong>, estruturando pipelines de dados a partir de fontes heterogêneas</li>
+          <li>Trabalho com <strong>Excel avançado</strong> e <strong>Power BI</strong> em colaboração com a equipe, contribuindo para a estruturação de uma cultura de dados mais robusta no ambiente hospitalar</li>
+        </ul>
+      </div>
+
+      <div class="emprego">
+        <div class="emprego-cabecalho">
+          <div class="emprego-empresa">Alvarez & Marsal</div>
+          <div class="emprego-data">Dez/2024 - Jul/2025</div>
+        </div>
+        <div class="emprego-cargo">Estagiário em Dados & IA</div>
+        <ul>
+          <li>Atuei em projetos de consultoria para clientes de varejo e indústria na América Latina, apoiando análises
+            voltadas à tomada de decisão</li>
+          <li>Responsável por estruturar e analisar bases de dados utilizando <strong>Python</strong> e
+            <strong>Excel</strong>, organizando informações de diferentes fontes, incluindo arquivos JSON e documentos
+            não estruturados
+          </li>
+          <li>Desenvolvi dashboards executivos no <strong>Power BI</strong>, criando indicadores e métricas com
+            <strong>DAX</strong> e <strong>Power Query (M)</strong> para acompanhamento de performance
+          </li>
+          <li>Transformei dados espalhados em análises confiáveis dentro de prazos curtos, garantindo atenção aos
+            detalhes e organização das etapas de tratamento antes da análise</li>
+          <li>Apresentei resultados em materiais executivos no <strong>PowerPoint</strong> para áreas de negócio,
+            apoiando decisões estratégicas com base em dados estruturados</li>
+          <li>Realizei análises de <strong>SEO</strong> e <strong>CRO</strong>, aumentando a conversão de compra de um
+            site de varejo em <strong>21%</strong> em apenas 1 mês</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contato" class="secao">
+      <div class="cartao-contato">
+        <h2
+          style="font-size: 2.2rem; font-weight: 700; color: var(--text-main); text-align: center; margin-bottom: 30px; letter-spacing: -0.02em;">
+          Contato</h2>
+        <div class="info-contato" style="text-align: center; margin-bottom: 10px;">
+          <p>Sinta-se à vontade para entrar em contato a qualquer momento - ideias, propostas de trabalho ou apenas um
+            bate-papo sobre projetos são muito bem-vindos :)</p>
+          <br>
+          <p>Mande um e-mail para <a href="mailto:luanpmoreno@outlook.com"
+              style="color: var(--text-main); font-weight: bold;">luanpmoreno@outlook.com</a> ou se conecte comigo pelas
+            redes sociais:</p>
+          <div class="redes-sociais-rodape">
+            <a href="https://linkedin.com/in/luan-moreno" target="_blank" rel="noopener noreferrer">
+              <img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" alt="LinkedIn"
+                style="filter: grayscale(100%) invert(1); width: 34px;">
+            </a>
+            <a href="https://github.com/luan-moreno" target="_blank" rel="noopener noreferrer">
+              <img src="https://cdn-icons-png.flaticon.com/512/733/733609.png" alt="GitHub" class="icone-invertido"
+                style="width: 34px;">
+            </a>
+            <a href="https://drive.google.com/file/d/19PQZn362uXcPS1qLpFbBg-ig1wTP2wyT/view?usp=sharing" target="_blank"
+            rel="noopener noreferrer">
+              <img src="https://cdn-icons-png.flaticon.com/512/2991/2991108.png" alt="currículo" class="icone-invertido" style="width: 34px;">
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>
