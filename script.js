@@ -37,7 +37,7 @@ const EN = {
   foto_alt: 'Portrait of Luan Moreno',
   cargo: 'AI Data Analyst',
   hero_p1: 'Computer Science graduate from FEI. I work with data modeling, transformation (ETL/ELT) and semantic models in Power BI and Microsoft Fabric.',
-  hero_p2: 'I work in data consulting across different industries, from requirements gathering to keeping dashboards running in production, and I use AI day to day to speed up development.',
+  hero_p2: 'I worked in data consulting for clients across different industries, from requirements gathering to keeping dashboards running in production, and I use AI day to day to speed up development.',
   hab_titulo: 'Technical skills',
   sql_p: 'Queries, modeling and ETL/ELT in PostgreSQL, SQL Server and MySQL.',
   pbi_t: 'Power BI and Fabric',
@@ -57,13 +57,14 @@ const EN = {
   p3_d: 'Analysis of fuel prices between 2013 and 2020, comparing distribution price, resale price and average margin, with variation by product and period.',
   ver_github: 'View on GitHub',
   exp_titulo: 'Professional experience',
-  dr_data: 'Jul 2026 to present',
+  dr_data: 'Jul 2026 to Dec 2026',
   dr_cargo: 'AI Data Analyst, data consulting',
-  dr1: 'I work directly with clients on requirements gathering, turning business demands into analytical solutions.',
-  dr2: 'I build Power BI solutions for different clients, using AI to speed up the development and maintenance of the projects.',
-  dr3: 'I model and optimize semantic models, improving organization, performance and integration of data from different sources.',
-  dr4: 'I support reports in production: updates, access control, investigating inconsistencies and solving problems.',
-  dr5: 'I work in Microsoft Fabric, helping organize workspaces and governance practices.',
+  dr1: 'I worked directly with clients on requirements gathering, turning business demands into analytical solutions.',
+  dr2: 'I built Power BI solutions for different clients, using AI to speed up the development and maintenance of the projects.',
+  dr3: 'I modeled and optimized semantic models, improving organization, performance and integration of data from different sources.',
+  dr4: 'I supported reports in production: updates, access control, investigating inconsistencies and solving problems.',
+  dr5: 'I worked in Microsoft Fabric, helping organize workspaces and governance practices.',
+  dr6: 'I automated a client\'s freight control in Power BI, eliminating <span class="contador" data-alvo="60" data-prefixo="+" data-sufixo="">+60</span> hours of manual work per month.',
   am_data: 'Dec 2024 to Jul 2025',
   am_cargo: 'Data and AI Intern',
   am1: 'I extracted, cleaned and consolidated datasets in several formats (contracts, structured files and JSON) with Python and Excel, using GCP resources, on consulting projects for retail and industry in Latin America.',
@@ -326,13 +327,15 @@ $$('.revelar').forEach((el) => {
 
 function contarPct(el) {
   const alvo = Number(el.dataset.alvo);
+  const pre = el.dataset.prefixo ?? '';
+  const suf = el.dataset.sufixo ?? '%';
   const ini = performance.now();
   const passo = (agora) => {
     const t = clamp((agora - ini) / 1100);
-    el.textContent = `${Math.round(alvo * (1 - Math.pow(1 - t, 3)))}%`;
+    el.textContent = `${pre}${Math.round(alvo * (1 - Math.pow(1 - t, 3)))}${suf}`;
     if (t < 1) requestAnimationFrame(passo);
   };
-  el.textContent = '0%';
+  el.textContent = `${pre}0${suf}`;
   requestAnimationFrame(passo);
 }
 
