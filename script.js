@@ -64,6 +64,12 @@ const EN = {
   dr3: 'I modeled and optimized semantic models, improving organization, performance and integration of data from different sources.',
   dr4: 'I supported reports in production: updates, access control, investigating inconsistencies and solving problems.',
   dr5: 'I worked in Microsoft Fabric, helping organize workspaces and governance practices.',
+  ab_data: 'Present',
+  ab_t: 'Your company could be here!',
+  ab_cargo: 'Open to new data opportunities, remote or in Ribeirão Preto, Brazil.',
+  ab_link: "Let's talk",
+  mini2_aria: 'Manual work on freight control: over 60 hours per month before, close to zero after',
+  mini2_leg: 'Monthly hours of manual work on freight control',
   dr6: 'I automated a client\'s freight control in Power BI, eliminating <span class="contador" data-alvo="60" data-prefixo="+" data-sufixo="">+60</span> hours of manual work per month.',
   am_data: 'Dec 2024 to Jul 2025',
   am_cargo: 'Data and AI Intern',
@@ -143,6 +149,7 @@ const guia = $$('.foco-guia button');
 const reserva = $$('.foco-reserva img:not(.reserva-selo)');
 const reservaSelo = $('.reserva-selo');
 const N = paineis.length;
+const IDX_PBI = 2; // posição do bloco Power BI e Fabric (recebe a insígnia da PL-300)
 
 const hTrilho = $('#h-trilho');
 const hPista = $('#h-pista');
@@ -202,7 +209,7 @@ function frame(t) {
   estado.f = f;
   estado.lin = lin;
   // Certificação: aparece no bloco do Power BI e Fabric depois de rolar um pouco com ele no centro
-  estado.b = suave(0.97, 1.17, lin);
+  estado.b = suave(IDX_PBI - 0.03, IDX_PBI + 0.17, lin);
 
   const focoVisivel = r.bottom > 0 && r.top < vh;
   if (focoVisivel) {
@@ -211,7 +218,7 @@ function frame(t) {
       el.style.setProperty('--o', clamp(1 - Math.abs(d) * 2.2).toFixed(3));
       el.style.setProperty('--d', d.toFixed(3));
     });
-    paineis[1].style.setProperty('--b', estado.b.toFixed(3));
+    paineis[IDX_PBI].style.setProperty('--b', estado.b.toFixed(3));
 
     const ativo = clamp(Math.round(f), 0, N - 1);
     if (ativo !== fAnterior) {
@@ -231,7 +238,7 @@ function frame(t) {
         img.style.transform = `${tr} scale(${esc.toFixed(3)})`;
         img.style.opacity = String(op);
         img.style.visibility = ad > 2.4 ? 'hidden' : 'visible';
-        if (j === 1) {
+        if (j === IDX_PBI) {
           img.style.filter = `brightness(${(1 - 0.55 * estado.b).toFixed(3)})`;
           reservaSelo.style.transform = `${tr} scale(${(esc * (1.25 - 0.25 * estado.b)).toFixed(3)})`;
           reservaSelo.style.opacity = String(estado.b * op);
@@ -433,7 +440,7 @@ async function criarCena(THREE) {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 80);
 
-  const grupos3d = [['pg'], ['pbi', 'fabric'], ['py'], ['xl'], ['cc']];
+  const grupos3d = [['pg'], ['py'], ['pbi', 'fabric'], ['xl'], ['cc']];
   const imgs = await Promise.all(grupos3d.map((g) => Promise.all(g.map((k) => carregarImg(LOGO[k])))));
   const imgSelo = await carregarImg(LOGO.selo);
 
@@ -504,7 +511,7 @@ async function criarCena(THREE) {
   const malhaSelo = new THREE.Mesh(new THREE.PlaneGeometry(1.75, 1.75), matSelo);
   malhaSelo.position.set(0, 0.02, D / 2 + 0.03);
   malhaSelo.visible = false;
-  tiles[1].malha.add(malhaSelo);
+  tiles[IDX_PBI].malha.add(malhaSelo);
 
   // Marca de check no canto da insígnia
   const telaCheck = document.createElement('canvas');
@@ -530,7 +537,7 @@ async function criarCena(THREE) {
   const malhaCheck = new THREE.Mesh(new THREE.PlaneGeometry(0.4, 0.4), matCheck);
   malhaCheck.position.set(0.6, -0.62, D / 2 + 0.06);
   malhaCheck.visible = false;
-  tiles[1].malha.add(malhaCheck);
+  tiles[IDX_PBI].malha.add(malhaCheck);
 
   let SP = 3;
   function ajustar() {
@@ -583,7 +590,7 @@ async function criarCena(THREE) {
       malha.visible = ad < 2.7;
 
       // O bloco do Power BI e Fabric escurece quando a certificação aparece
-      mat.color.setScalar(i === 1 ? brilho * (1 - 0.6 * est.b) : brilho);
+      mat.color.setScalar(i === IDX_PBI ? brilho * (1 - 0.6 * est.b) : brilho);
     });
 
     const b = est.b;
@@ -591,14 +598,14 @@ async function criarCena(THREE) {
     malhaCheck.visible = b > 0.35;
     if (malhaSelo.visible) {
       matSelo.opacity = b;
-      matSelo.color.setScalar(1 - 0.62 * suave(0, 1, Math.abs(1 - est.f)));
+      matSelo.color.setScalar(1 - 0.62 * suave(0, 1, Math.abs(IDX_PBI - est.f)));
       malhaSelo.scale.setScalar(reduzir ? 1 : 1 + (1 - b) * 0.9);
       malhaSelo.rotation.z = reduzir ? 0 : (1 - b) * 0.45;
     }
     if (malhaCheck.visible) {
       const c = clamp((b - 0.35) / 0.65);
       matCheck.opacity = c;
-      matCheck.color.setScalar(1 - 0.62 * suave(0, 1, Math.abs(1 - est.f)));
+      matCheck.color.setScalar(1 - 0.62 * suave(0, 1, Math.abs(IDX_PBI - est.f)));
       malhaCheck.scale.setScalar(Math.max(0.001, reduzir ? 1 : easeOutBack(c)));
     }
 
