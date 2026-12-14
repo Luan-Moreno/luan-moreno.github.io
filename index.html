@@ -6,14 +6,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title data-i18n="titulo">Luan Moreno | AI Data Analyst</title>
   <meta name="description" content="AI Data Analyst formado em Ciência da Computação, com foco em modelagem de dados, ETL/ELT e modelos semânticos no Power BI e Microsoft Fabric." data-i18n-attrs="content=meta_desc">
-  <script>document.documentElement.classList.add('js');</script>
+  <meta name="theme-color" content="#000000">
+  <script>
+    document.documentElement.classList.add('js');
+    // Tema salvo, aplicado antes de a página aparecer para não piscar
+    try { if (localStorage.getItem('tema') === 'claro') document.documentElement.dataset.tema = 'claro'; } catch (e) { /* mantém o escuro */ }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Shantell+Sans:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body class="grade">
 
   <header class="cabecalho">
     <div class="cabecalho-conteudo">
@@ -25,10 +30,16 @@
         <a href="#experiencia" data-i18n="menu_exp">Experiência</a>
         <a href="#contato" data-i18n="menu_contato">Contato</a>
       </nav>
+      <div class="preferencias">
+      <button type="button" class="tema">
+        <svg class="icone-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg>
+        <svg class="icone-lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
       <div class="idioma" role="group" aria-label="Idioma / Language">
         <svg class="idioma-icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
         <button type="button" data-lang="pt" aria-pressed="true">Português</button>
         <button type="button" data-lang="en" aria-pressed="false">English</button>
+      </div>
       </div>
     </div>
     <div class="progresso" aria-hidden="true"></div>
@@ -36,26 +47,48 @@
 
   <main>
 
-    <!-- SOBRE -->
+    <!-- SOBRE: a frase e as provas do banner -->
     <section id="sobre" class="hero">
-      <div class="hero-texto">
-        <h1>
-          <span class="linha"><span style="--n:0">Luan</span></span>
-          <span class="linha"><span style="--n:1">Moreno</span></span>
-        </h1>
-        <p class="cargo" data-i18n="cargo">AI Data Analyst</p>
-        <p class="hero-p" data-i18n="hero_p1">Formado em Ciência da Computação pela FEI, trabalho com modelagem de dados, transformação (ETL/ELT) e modelos semânticos no Power BI e no Microsoft Fabric.</p>
-        <p class="hero-p" data-i18n="hero_p2">Atuei em consultoria de dados para clientes de diferentes setores, do levantamento de requisitos à sustentação de dashboards em produção, e uso IA no dia a dia para acelerar o desenvolvimento.</p>
+      <div class="hero-conteudo">
+        <div class="hero-texto">
+          <p class="frase">
+            <span class="linha pergunta"><span style="--n:0" data-i18n="frase_a">Dados entram.</span></span>
+            <span class="linha"><span style="--n:1" data-i18n="frase_b">Respostas saem.</span></span>
+          </p>
+          <h1>Luan Moreno, AI Data Analyst</h1>
+          <p class="hero-p" data-i18n="hero_p1">Formado em Ciência da Computação pela FEI, trabalho com modelagem de dados, transformação (ETL/ELT) e modelos semânticos no Power BI e no Microsoft Fabric.</p>
+          <p class="hero-p" data-i18n="hero_p2">Atuei em consultoria de dados para clientes de diferentes setores, do levantamento de requisitos à sustentação de dashboards em produção, e uso IA no dia a dia para acelerar o desenvolvimento.</p>
+          <div class="botoes">
+            <a class="botao" href="#contato" data-i18n="ab_link">Vamos conversar</a>
+            <a class="botao secundario" href="#projetos" data-i18n="ver_projetos">Ver projetos</a>
+          </div>
+        </div>
+        <div class="hero-lado">
+          <figure class="hero-foto">
+            <img src="profile.jpg" alt="Retrato de Luan Moreno" width="640" height="640" data-i18n-attrs="alt=foto_alt">
+          </figure>
+          <div class="provas">
+            <!-- Novas certificações: acrescentar outro link com a insígnia aqui -->
+            <div class="certificacoes">
+              <a href="pl-300/" target="_blank" rel="noopener noreferrer"><img src="pl-300-insignia.png" alt="Certificação Microsoft PL-300, Power BI Data Analyst Associate" width="124" height="124" data-i18n-attrs="alt=selo_txt"></a>
+            </div>
+            <ul class="tecnologias-grade">
+              <li><img src="logos/postgresql.svg" alt="PostgreSQL" width="40" height="40"></li>
+              <li><img src="logos/python.svg" alt="Python" width="40" height="40"></li>
+              <li><img src="logos/powerbi.svg" alt="Power BI" width="40" height="40"></li>
+              <li><img src="logos/fabric.svg" alt="Microsoft Fabric" width="40" height="40"></li>
+              <li><img src="logos/excel.svg" alt="Excel" width="40" height="40"></li>
+              <li><img class="largo" src="logos/claude-code.svg" alt="Claude Code" width="45" height="45"></li>
+            </ul>
+          </div>
+        </div>
       </div>
-      <figure class="hero-foto">
-        <img src="profile.jpg" alt="Retrato de Luan Moreno" width="640" height="640" data-i18n-attrs="alt=foto_alt">
-      </figure>
     </section>
 
     <!-- HABILIDADES: palco fixo guiado pela rolagem -->
     <section id="habilidades" class="habilidades">
       <div class="foco-trilho" id="foco-trilho">
-        <div class="foco-palco">
+        <div class="foco-palco grade">
           <div class="foco-texto">
             <h2 data-i18n="hab_titulo">Habilidades técnicas</h2>
             <div class="foco-paineis">
@@ -84,21 +117,18 @@
             <ul class="foco-guia" aria-label="Ir para uma tecnologia" data-i18n-attrs="aria-label=guia_aria">
               <li><button type="button" aria-label="SQL" title="SQL"><img data-logo="pg" alt="" width="26" height="26"></button></li>
               <li><button type="button" aria-label="Python" title="Python"><img data-logo="py" alt="" width="26" height="26"></button></li>
-              <li><button type="button" aria-label="Power BI e Fabric" title="Power BI e Fabric" data-i18n-attrs="aria-label=pbi_t;title=pbi_t"><img data-logo="pbi" alt="" width="26" height="26"></button></li>
+              <li><button type="button" aria-label="Power BI e Fabric" title="Power BI e Fabric" data-i18n-attrs="aria-label=pbi_t;title=pbi_t"><img data-logo="pbi" alt="" width="26" height="26"><img data-logo="fabric" alt="" width="26" height="26"></button></li>
               <li><button type="button" aria-label="Excel" title="Excel"><img data-logo="xl" alt="" width="26" height="26"></button></li>
               <li><button type="button" aria-label="IA com Claude Code" title="IA com Claude Code" data-i18n-attrs="aria-label=cc_t;title=cc_t"><img data-logo="cc" alt="" width="26" height="26"></button></li>
             </ul>
           </div>
-          <div class="foco-cena sem3d" aria-hidden="true">
-            <div class="foco-canvas"></div>
-            <div class="foco-reserva">
-              <img data-logo="pg" alt="">
-              <img data-logo="py" alt="">
-              <img data-logo="pbi" alt="">
-              <img data-logo="xl" alt="">
-              <img data-logo="cc" alt="">
-              <img data-logo="selo" alt="" class="reserva-selo">
-            </div>
+          <div class="foco-cena" aria-hidden="true">
+            <div class="cena-item"><img data-logo="pg" alt=""></div>
+            <div class="cena-item"><img data-logo="py" alt=""></div>
+            <div class="cena-item par"><img data-logo="pbi" alt=""><img data-logo="fabric" alt=""></div>
+            <div class="cena-item"><img data-logo="xl" alt=""></div>
+            <div class="cena-item"><img data-logo="cc" alt=""></div>
+            <img data-logo="selo" alt="" class="cena-selo">
           </div>
         </div>
       </div>
@@ -107,21 +137,21 @@
     <!-- PROJETOS: rolagem horizontal guiada pela vertical -->
     <section id="projetos" class="projetos">
       <div class="h-trilho" id="h-trilho">
-        <div class="h-palco">
+        <div class="h-palco grade">
           <div class="h-topo">
             <h2 data-i18n="proj_titulo">Projetos</h2>
-            <div class="h-barra" aria-hidden="true"><span></span></div>
+            <svg class="sublinhado h-barra" viewBox="0 0 240 12" aria-hidden="true"><path class="trilha" d="M3 9C40 5 78 4 118 6S196 8 237 4"/><path class="cheia" pathLength="1" d="M3 9C40 5 78 4 118 6S196 8 237 4"/></svg>
           </div>
           <div class="h-pista" id="h-pista">
 
-            <article class="projeto">
+            <article class="projeto rabisco">
               <svg class="ilu" viewBox="0 0 400 160" aria-hidden="true">
-                <circle cx="70" cy="95" r="30" class="b b1"/>
-                <circle cx="140" cy="60" r="22" class="b b2"/>
-                <circle cx="195" cy="100" r="40" class="b b3"/>
-                <circle cx="265" cy="55" r="16" class="b b2"/>
-                <circle cx="318" cy="98" r="26" class="b b1"/>
-                <circle cx="368" cy="58" r="12" class="b b3"/>
+                <g class="b"><path d="M101.3 95C99.7 98.4 96.3 110.7 91.6 115.5C86.9 120.4 79.7 123.6 73.1 124.3C66.5 125 57.3 123.7 51.9 119.9C46.5 116 41.9 108 40.5 101.3C39.2 94.6 40.3 85.2 43.7 79.5C47.1 73.7 54.6 68.9 61 66.8C67.5 64.7 76.7 64.4 82.5 67.1C88.4 69.7 93.6 76.4 96.2 82.6C98.9 88.9 98 101.1 98.4 104.8M73.8 65.2C77.1 66.9 89.4 70.1 93.8 75.2C98.2 80.3 100.6 89 100.4 95.8C100.2 102.7 97.3 111.8 92.6 116.5C87.9 121.3 79.2 124.1 72.3 124.4C65.3 124.7 56.2 122.4 51.1 118.4C45.9 114.3 42.6 106.7 41.5 100.3C40.4 93.8 41.4 85.3 44.7 79.6C47.9 73.9 54.8 68.1 61.2 66C67.7 63.9 79.6 66.8 83.3 67"/><path class="rosto" d="M60.4 89.6v4.8M79.6 89v4.8M59.2 108.8Q70 95 81.4 108.2"/></g>
+                <g class="b"><path d="M160.2 67.6C158.5 69.6 154.5 76.9 150.3 79.3C146 81.7 139.4 83.4 134.8 82.2C130.1 81 125.2 76.3 122.5 72.1C119.8 67.8 118.1 61.6 118.6 56.8C119 52 121.6 46.2 125.3 43.1C129 40 135.9 38 140.8 38.2C145.8 38.5 151.5 41.1 155 44.5C158.5 47.9 161.4 53.7 161.8 58.6C162.2 63.5 158.1 71.3 157.3 73.8M143.9 81.6C141.2 81.1 132.1 81.5 127.9 78.9C123.6 76.3 119.8 70.8 118.5 66C117.3 61.2 118.1 54.5 120.3 50.1C122.4 45.7 126.9 41.5 131.5 39.8C136.1 38.1 143.1 38.2 147.8 39.9C152.5 41.6 157.4 45.7 159.6 49.9C161.8 54.2 162.1 60.5 161 65.4C159.8 70.2 156.6 76.1 152.6 79C148.6 81.8 139.5 81.9 136.9 82.5"/></g>
+                <g class="b dado"><path class="hach" d="M179.4 59Q167.2 70 157 82.6M194.1 56.1Q173.7 77 153.1 97.5M204.7 58.5Q180.4 83.5 155.3 106.7M211.6 60.4Q184 86.8 158 115M219.8 65.1Q191.2 93.1 162.7 122M225.2 71.1Q195.4 99.4 166.7 129M230.4 77.6Q200.8 106.1 173.4 134M234 84.9Q207.1 110 181.1 137M235.3 94.2Q213.9 116.9 190.8 138.3M235.1 106Q218.1 122.5 202.9 138"/><path d="M219.1 61.3C222.2 65.6 235.4 78 237.5 87.3C239.7 96.6 236.5 108.4 231.9 117C227.3 125.6 218.6 135.7 209.9 138.9C201.2 142.1 188.4 139.6 179.7 136C170.9 132.4 161.9 125.5 157.7 117.3C153.5 109.1 151.9 96.1 154.3 86.8C156.8 77.5 164.4 66.8 172.3 61.7C180.2 56.5 192.7 53.8 202 55.7C211.2 57.5 223.4 69.9 227.7 72.8M182 140.1C178.1 136.8 163.4 128.7 158.5 120.3C153.5 112 150.2 99.2 152.1 90.1C153.9 81 161.7 71.3 169.5 65.6C177.3 59.9 189.3 55.5 198.8 55.9C208.4 56.4 220.3 61.3 226.7 68.2C233 75.1 237 88 236.9 97.5C236.9 106.9 232.6 117.7 226.4 124.8C220.2 131.8 209.3 138.6 200 139.8C190.7 141.1 175.5 133.5 170.6 132.3"/><path class="rosto" d="M181.6 90.4v6.7M208.4 89.8v6.7M177.4 107.2Q195 129.9 212.6 105.6"/></g>
+                <g class="b"><path d="M262.3 38.8C264.1 39.3 270.1 39.8 273.1 41.7C276.2 43.7 279.4 47.4 280.5 50.8C281.6 54.2 281.3 58.7 279.7 62C278 65.2 274.1 68.9 270.7 70.1C267.4 71.3 262.9 70.6 259.5 69.4C256.1 68.1 252.2 65.7 250.4 62.7C248.7 59.6 247.9 54.5 248.9 50.9C249.8 47.3 252.9 43.1 256 41.1C259.1 39 265.4 39.1 267.2 38.8M250.4 47.5C251.9 46.4 256.1 41.8 259.4 40.6C262.8 39.5 267.2 39.4 270.4 40.6C273.6 41.8 276.9 44.9 278.6 48C280.3 51.1 281.5 55.9 280.6 59.2C279.8 62.5 276.5 65.9 273.5 67.9C270.5 69.9 266.1 71.6 262.6 71.1C259.2 70.6 255.3 67.9 252.9 65.1C250.5 62.3 248.1 57.8 248.2 54.2C248.3 50.6 252.6 45.2 253.4 43.4"/></g>
+                <g class="b"><path d="M299.3 115.1C298.2 112.4 293 104.3 292.7 98.7C292.4 93.2 293.7 86.1 297.3 81.7C300.9 77.3 308.6 73 314.5 72.2C320.3 71.4 327.3 73.9 332.2 77.2C337 80.5 342.3 86.6 343.5 92.1C344.8 97.6 342.7 105.1 339.9 110.1C337.1 115.2 332.1 120.5 326.8 122.7C321.5 124.8 313.3 125.5 308 123.2C302.8 120.9 297.6 111.4 295.5 109.1M310.3 121.5C307.9 119.6 298.5 115.3 295.7 110.4C292.8 105.6 292.1 98 293.3 92.3C294.4 86.6 297.8 79.9 302.4 76.4C306.9 72.9 314.8 70.6 320.8 71.2C326.8 71.9 334.3 75.7 338.3 80.1C342.2 84.6 344.6 92.2 344.4 98.1C344.2 104 340.9 111 337 115.3C333 119.6 326.4 123.2 320.6 123.9C314.9 124.5 305.5 120.2 302.5 119.4"/><path class="rosto" d="M309.7 93.3v4.2M326.3 92.7v4.2M308.9 107.1Q318.6 107.3 327.9 106.6"/></g>
+                <g class="b"><path d="M357.6 64.2C357.3 62.7 355.1 58 355.7 55.4C356.4 52.8 359.1 50 361.3 48.4C363.6 46.8 366.8 45.6 369.4 45.8C372.1 46.1 375.4 47.7 377.2 49.7C379 51.8 380.4 55.4 380.3 58.1C380.2 60.9 378.5 64.3 376.6 66.4C374.7 68.4 371.7 70.2 369.1 70.4C366.4 70.7 362.8 69.4 360.6 67.7C358.4 66.1 356.8 61.6 356 60.4M357 63.6C356.8 62.2 355.2 57.7 355.9 55.1C356.6 52.5 358.9 49.5 361.2 48.1C363.5 46.6 367 46.1 369.7 46.5C372.4 46.9 375.5 48.5 377.3 50.6C379.1 52.6 380.6 55.8 380.5 58.5C380.3 61.2 378.4 64.7 376.4 66.5C374.5 68.4 371.4 69.3 368.8 69.5C366.2 69.7 362.7 69.4 360.7 67.8C358.7 66.2 357.4 61.2 356.8 59.9"/></g>
               </svg>
               <h3 data-i18n="p1_t">Análise de emoções em redes sociais</h3>
               <p class="tecnologias">Power BI, DAX, NLP</p>
@@ -129,12 +159,14 @@
               <a href="https://github.com/Luan-Moreno/Repositorio-Praticas-Ciencia-de-Dados/tree/main/Pr%C3%A1ticas%20de%20Power%20BI" target="_blank" rel="noopener noreferrer" data-i18n="ver_github">Ver no GitHub</a>
             </article>
 
-            <article class="projeto">
+            <article class="projeto rabisco">
               <svg class="ilu" viewBox="0 0 400 160" aria-hidden="true">
-                <rect x="20" y="12" width="360" height="26" rx="3" class="barra" style="--k:0;--o:.9"/>
-                <rect x="20" y="48" width="285" height="26" rx="3" class="barra" style="--k:1;--o:.7"/>
-                <rect x="20" y="84" width="195" height="26" rx="3" class="barra" style="--k:2;--o:.5"/>
-                <rect x="20" y="120" width="100" height="26" rx="3" class="barra" style="--k:3;--o:.35"/>
+                <text x="80" y="33" text-anchor="end" data-i18n="g_acessos">acessos</text>
+                <text x="80" y="141" text-anchor="end" data-i18n="g_vendas">vendas</text>
+                <g class="barra dado" style="--k:0"><path class="hach" d="M95.8 15.2Q94.5 19 91.5 19.5M104.7 16.3Q97.2 21 92.2 27.2M112.5 16.1Q102.6 25 91.7 36.3M120.7 16.1Q108.7 28.2 97.3 39.4M128.2 15.4Q115.3 27.8 104.6 39.1M135.6 15.6Q124.8 27.8 113.5 38.6M144.6 15.3Q133 27.3 121.5 39.3M152.5 15.4Q141.6 27.5 129.5 38.9M160.6 16.5Q149.1 28.5 137.6 38.5M168.4 15.4Q155.5 28.6 145.7 38.3M175.3 15.6Q165.6 28.4 153.7 38.6M183.5 15.2Q172.4 27.7 160.4 38.7M192 15.6Q179.4 26.3 168.3 39.2M199.9 16.5Q189.1 27.5 177.3 38.8M208.2 16.7Q197.2 28.7 185.3 39.2M216.5 15.5Q203.4 28.1 193.2 38.9M224.1 15.8Q212.5 26.5 200.3 38.3M231.8 15.8Q219.7 27.9 208.4 38.3M239.2 16.5Q229.4 26.3 217.4 38.7M247.8 16.7Q237.3 26.2 225.8 38.5M256.2 15.9Q243.3 26.7 233.4 39.4M263.6 16.6Q253.3 27 240.9 38.7M271.6 16.6Q261.4 28 249 39.6M280.5 16.5Q269.2 28.7 257.3 38.7M288.3 15.7Q277.4 26.6 265.6 39.3M296.5 15.9Q285.3 28.3 272.3 38.6M303.5 15.2Q292.7 28.3 281.2 39.6M312.6 16.5Q299.8 27.7 288.9 38.8M320.1 16.4Q308.5 27.2 297 38.6M328.3 16.4Q316 26.9 305.2 39.1M336.7 16.1Q324 27.8 313.1 39.2M344.1 15.5Q331.8 26.5 320.7 39.2M352.6 16.2Q340.2 27.1 328.8 38.4M359.4 15.3Q348.4 27.2 336.3 39.2M367.8 15.9Q355.5 28.4 344.6 38.7M375.4 15.5Q364.3 26.7 353.2 39.1M384.4 16.5Q372.5 28.4 361.3 38.4M392.2 16.4Q381.5 27.7 369.7 38.7M392.8 23.3Q383.5 31 377.6 39.6M392.4 32.1Q387.8 35.6 385.4 38.5"/><path d="M92.8 16.5Q242.3 17.9 391.5 14.8M392.6 16Q392.5 28.3 392.5 37.8M392.5 40.3Q243.4 39.7 92.2 38.3M92.3 39.2Q91.7 25.5 92.9 16.4M93.2 15.5Q243 17.8 392.2 16.3M391.2 15.3Q391.8 27.2 390.8 39.2M392.7 39.9Q240.3 38.2 92.3 38.8M91.5 38.5Q90.2 27 91.8 16.4"/></g>
+                <g class="barra" style="--k:1"><path class="hach" d="M96 52.1Q93.8 54.3 92.6 56.7M103.9 52.5Q99.2 58.4 91.8 64.2M111.3 51.7Q100.8 62.9 91.4 71.6M120.3 51.6Q107.9 62.6 97.4 74.7M128.2 52.4Q115.3 64.3 105.7 75.4M136.7 51.3Q123.7 62.3 113.8 75M143.6 52Q133.4 64 121.5 74.2M151.4 52.2Q141.1 62.4 128.7 74.8M160.4 52.3Q148.8 62.6 137.7 75.8M168.2 52.4Q155.6 64.5 144.5 74.8M176.3 51.9Q164.4 64.7 152.9 75.1M184.3 51.4Q171.7 62.7 161.5 74.7M192.8 52.1Q179.5 63.4 169 74.2M200.1 52.5Q188.3 62.8 176.3 75.2M207.9 51.4Q197.4 62.3 185.7 75.4M216.6 52.3Q205 64.4 192.6 75.3M223.9 51.2Q211.5 62.4 200.3 75M231.4 51.6Q220.1 63.9 208.6 74.6M240.3 52.4Q229 64.4 216.5 74.6M248.1 51.8Q236.7 63.3 225.1 75.6M256.6 51.9Q244.1 64.7 233.4 75.7M263.6 52.7Q253.6 64 241.1 75.2M272.6 51.5Q260.5 63.4 249.4 75.4M280.3 52.2Q267.2 63 257.4 75.1M287.3 52.1Q277.6 62.2 265.7 75.3M296.1 52.6Q285.6 64.6 272.3 75.4M303.8 52.3Q291.4 63.3 280.3 74.7M311.8 51.7Q300.2 62.3 288.8 74.9M320.5 52.5Q307.4 63.4 297.1 75.2M319.4 59.4Q312.3 66.3 304.6 75.3M319.5 68.8Q317.5 71.7 312.5 74.9"/><path d="M92.5 51.4Q205.7 51.2 319.7 51.2M318.7 51.3Q320.5 64.1 318.8 76.1M318.9 74Q206.9 75.8 92.5 75.2M93.1 73.9Q90.9 62.1 91.7 51.5M91.2 50.8Q204.6 52 321.2 51.1M320 52.3Q318.4 65.2 320.5 75.6M321.1 75.5Q204.5 74.5 91.9 74.4M91.1 74.8Q93.2 64.1 92.5 52.8"/></g>
+                <g class="barra" style="--k:2"><path class="hach" d="M96.6 88.1Q92.7 89.6 92.7 92.3M104.4 88.5Q97.7 94.7 91.8 100.1M111.2 88.1Q100.7 98 92 107.8M119.4 88Q107.7 99.6 96.4 110.2M128.4 88.1Q117.3 100.4 105.3 111.4M136.5 87.8Q125.5 99.2 112.8 110.2M143.3 87.4Q131.3 99.7 121.3 110.5M151.2 87.3Q141 100.7 129.6 111.5M160.7 88.4Q148.6 99.8 136.3 110.8M168 88Q156.5 99.7 145.2 111M176.4 87.7Q165.4 98.3 152.3 111.3M184.8 87.5Q171.2 98.8 160.3 110.9M192.3 88.2Q180.3 100.4 168.3 111.5M200.6 87.9Q188.1 98.7 177.2 110.3M207.7 88.3Q195.4 99.7 185.7 110.2M216.7 87.6Q204.8 98.3 193.6 111.2M223.6 88.2Q212.1 99.5 200.9 111.7M232.5 88.7Q221.5 98.4 208.6 111M240.1 87.4Q228.7 98.8 216.8 111.2M242.5 93.8Q232.5 101.7 224.6 110.3M242.7 102.4Q237.9 107.4 232.3 111.2M242.6 109.4Q241.4 110.1 241.4 111.3"/><path d="M93.2 86.8Q165.5 89.5 242.9 88.3M241 88Q241.8 100.5 242.4 110.4M240.9 110Q166.7 112.8 92.4 111.8M93.1 111.9Q93 98.8 92.5 88.7M92.6 88Q167.6 88.8 242.2 87.2M243 88.6Q240.8 99 241.1 111.9M241.3 110.6Q168.5 111.8 92.6 110M92.4 111.8Q89.9 100.5 91.7 87.2"/></g>
+                <g class="barra" style="--k:3"><path class="hach" d="M95.2 123.6Q93.9 127.2 92.2 128.2M103.3 123.9Q97.3 131.2 91.4 135.6M112.2 123.6Q103.1 133.1 91.6 144.5M119.9 124.8Q107.9 134.3 97.5 146.9M127.8 124.7Q116.8 136 105.3 146.7M136.6 124.4Q123.2 135.6 112.3 147M143.8 124.4Q132.5 134.3 121.7 147.6M152.4 124Q140.7 135.6 129.3 147.5M159.7 124.3Q149.6 136 137.4 147.5M168.3 124.6Q155.5 135.6 144.9 147.7M167.5 132.4Q160 139.6 152.9 146.3M168.3 139.3Q164.4 142.5 160.3 146.5"/><path d="M92.2 124.5Q131.4 122.8 166.8 123.7M166.9 125Q169.4 135.7 169.2 148.2M168.9 146.2Q131 147.1 93.3 146.4M92.9 146.1Q94 135.1 92 122.8M91.3 124Q131 125.5 167.7 124.1M168.8 124Q170 136.2 167.9 147M167.6 146.5Q128 147 91.6 146.7M92.8 147.1Q93.6 134 91.3 124.8"/></g>
               </svg>
               <h3 data-i18n="p2_t">Dashboard comercial para livraria</h3>
               <p class="tecnologias">Power BI, DAX, Power Query</p>
@@ -142,11 +174,15 @@
               <a href="https://github.com/Luan-Moreno/Repositorio-Praticas-Ciencia-de-Dados/tree/main/Pr%C3%A1ticas%20de%20Power%20BI" target="_blank" rel="noopener noreferrer" data-i18n="ver_github">Ver no GitHub</a>
             </article>
 
-            <article class="projeto">
+            <article class="projeto rabisco">
               <svg class="ilu" viewBox="0 0 400 160" aria-hidden="true">
-                <line x1="10" y1="148" x2="390" y2="148" class="eixo"/>
-                <path pathLength="1" class="linha-a" d="M10 118 L60 108 L110 88 L160 94 L210 58 L260 68 L310 38 L390 28"/>
-                <path pathLength="1" class="linha-b" d="M10 134 L60 126 L110 110 L160 112 L210 82 L260 88 L310 60 L390 50"/>
+                <path class="eixo" d="M7.5 10.2Q8.2 80.6 9 149.6M7.2 9.8Q8.5 80.8 8.2 150.6M5.3 149.8Q198.7 149.3 392.1 148.9M6.1 148Q198.8 150.3 391.9 149.4"/>
+                <text class="t-azul" x="236" y="36" text-anchor="middle" data-i18n="g_revenda">revenda</text>
+                <text x="338" y="92" text-anchor="middle" data-i18n="g_distribuicao">distribuição</text>
+                <path pathLength="1" class="linha-a" d="M16 116.7L59.9 107.8L111.3 87.8L159.7 93.2L208.9 57.8L260.7 67.4L311.4 37.2L387.3 27.1"/>
+                <path pathLength="1" class="linha-a" d="M16.3 119.2L60.9 109.1L109.8 87.3L160 93.2L210.7 58.4L259.7 68.8L310.2 39.3L386.8 27"/>
+                <path pathLength="1" class="linha-b" d="M16.5 134.3L59.5 125.8L110.9 111.4L160.3 112.3L210.8 81.1L260.2 87.7L311.1 62.5L389.1 49.2"/>
+                <path pathLength="1" class="linha-b" d="M16.7 134.9L58.8 126.6L111 110.5L158.7 111L210.2 82.3L258.6 87L311 62.1L387 50.3"/>
               </svg>
               <h3 data-i18n="p3_t">Histórico de combustíveis no Brasil</h3>
               <p class="tecnologias">Power BI, DAX, Power Query</p>
@@ -162,10 +198,11 @@
     <!-- EXPERIÊNCIA -->
     <section id="experiencia" class="secao">
       <h2 data-i18n="exp_titulo">Experiência profissional</h2>
+      <svg class="sublinhado" viewBox="0 0 240 12" aria-hidden="true"><path d="M3 9C40 5 78 4 118 6S196 8 237 4"/></svg>
       <div class="lt" id="lt">
-        <span class="lt-fill" aria-hidden="true"></span>
+        <svg class="lt-linha" aria-hidden="true"><path class="trilha"/><path class="cheia" pathLength="1"/></svg>
 
-        <article class="emprego emprego-aberto">
+        <article class="emprego emprego-aberto rabisco">
           <p class="emprego-data" data-i18n="ab_data">Presente</p>
           <div>
             <h3 data-i18n="ab_t">Sua empresa pode estar aqui!</h3>
@@ -174,7 +211,7 @@
           </div>
         </article>
 
-        <article class="emprego">
+        <article class="emprego rabisco">
           <p class="emprego-data" data-i18n="dr_data">Jul/2026 a Dez/2026</p>
           <div>
             <h3>DataRocks</h3>
@@ -197,7 +234,7 @@
           </div>
         </article>
 
-        <article class="emprego">
+        <article class="emprego rabisco">
           <p class="emprego-data" data-i18n="am_data">Dez/2024 a Jul/2025</p>
           <div>
             <h3>Alvarez &amp; Marsal</h3>
@@ -222,9 +259,10 @@
     <!-- FORMAÇÃO: blocos em sequência -->
     <section id="formacao" class="secao">
       <h2 data-i18n="edu_titulo">Formação</h2>
+      <svg class="sublinhado" viewBox="0 0 240 12" aria-hidden="true"><path d="M3 9C40 5 78 4 118 6S196 8 237 4"/></svg>
       <div class="formacao-lista">
 
-        <article class="formacao-bloco revelar">
+        <article class="formacao-bloco rabisco revelar">
           <div class="fb-cabeca">
             <p class="fb-data" data-i18n="aba_fei_data">2022 a 2025</p>
             <h3>Centro Universitário FEI</h3>
@@ -238,7 +276,7 @@
           </div>
         </article>
 
-        <article class="formacao-bloco revelar">
+        <article class="formacao-bloco rabisco revelar">
           <div class="fb-cabeca">
             <p class="fb-data" data-i18n="aba_alura_data">Complementar</p>
             <h3>Alura</h3>
@@ -260,7 +298,7 @@
           </div>
         </article>
 
-        <article class="formacao-bloco revelar">
+        <article class="formacao-bloco rabisco revelar">
           <div class="fb-cabeca">
             <p class="fb-data" data-i18n="aba_ing_data">Idiomas</p>
             <h3 data-i18n="ing_t">Inglês B2</h3>
@@ -268,12 +306,12 @@
           </div>
           <div class="fb-visual">
             <ol class="cefr" aria-hidden="true">
-              <li class="on" style="--k:0;--h:34"><span>A1</span></li>
-              <li class="on" style="--k:1;--h:48"><span>A2</span></li>
-              <li class="on" style="--k:2;--h:64"><span>B1</span></li>
-              <li class="on atual" style="--k:3;--h:82"><span>B2</span></li>
-              <li style="--k:4;--h:100"><span>C1</span></li>
-              <li style="--k:5;--h:118"><span>C2</span></li>
+              <li class="on" style="--k:0;--h:26"><span>A1</span></li>
+              <li class="on" style="--k:1;--h:38"><span>A2</span></li>
+              <li class="on" style="--k:2;--h:52"><span>B1</span></li>
+              <li class="on atual" style="--k:3;--h:68"><span>B2</span></li>
+              <li style="--k:4;--h:84"><span>C1</span></li>
+              <li style="--k:5;--h:100"><span>C2</span></li>
             </ol>
             <p class="cefr-legenda" data-i18n="cefr_leg">Nível B2 do CEFR, usuário independente</p>
           </div>
@@ -283,10 +321,12 @@
     </section>
 
     <!-- CONTATO -->
-    <section id="contato" class="secao">
-      <h2 data-i18n="contato_titulo">Contato</h2>
-      <div class="contato-grade">
-        <p class="contato-texto revelar" data-i18n="contato_txt">Para propostas de trabalho, ideias ou uma conversa sobre projetos de dados, é só chamar.</p>
+    <section id="contato" class="contato">
+      <div class="contato-conteudo">
+        <div>
+          <h2 data-i18n="contato_titulo">Contato</h2>
+          <p class="contato-texto revelar" data-i18n="contato_txt">Para propostas de trabalho, ideias ou uma conversa sobre projetos de dados, é só chamar.</p>
+        </div>
         <ul class="contato-lista revelar">
           <li class="contato-linha">
             <a class="contato-link" href="mailto:luanpmoreno@outlook.com">
