@@ -1,9 +1,9 @@
 const LOGO = {
   "pg": "logos/postgresql.svg",
-  "pbi": "logos/powerbi.png",
+  "pbi": "logos/powerbi.svg",
   "fabric": "logos/fabric.svg",
-  "py": "logos/python.png",
-  "xl": "logos/excel.png",
+  "py": "logos/python.svg",
+  "xl": "logos/excel.svg",
   "cc": "logos/claude-code.svg",
   "selo": "pl-300-insignia.png"
 };
@@ -17,7 +17,6 @@ function suave(a, b, v) {
   const t = clamp((v - a) / (b - a));
   return t * t * (3 - 2 * t);
 }
-const easeOutBack = (t) => 1 + 2.70158 * Math.pow(t - 1, 3) + 1.70158 * Math.pow(t - 1, 2);
 
 // Logos (cada imagem existe uma única vez no arquivo)
 $$('[data-logo]').forEach((el) => { el.src = LOGO[el.dataset.logo]; });
@@ -35,7 +34,13 @@ const EN = {
   menu_exp: 'Experience',
   menu_contato: 'Contact',
   foto_alt: 'Portrait of Luan Moreno',
-  cargo: 'AI Data Analyst',
+  g_acessos: 'visits',
+  g_vendas: 'sales',
+  g_revenda: 'resale',
+  g_distribuicao: 'distribution',
+  frase_a: 'Data in.',
+  frase_b: 'Answers out.',
+  ver_projetos: 'View projects',
   hero_p1: 'Computer Science graduate from FEI. I work with data modeling, transformation (ETL/ELT) and semantic models in Power BI and Microsoft Fabric.',
   hero_p2: 'I worked in data consulting for clients across different industries, from requirements gathering to keeping dashboards running in production, and I use AI day to day to speed up development.',
   hab_titulo: 'Technical skills',
@@ -101,7 +106,10 @@ const EN = {
   mini_leg: 'Purchase conversion of the retail website, base 100 index',
   cefr_leg: 'CEFR level B2, independent user'
 };
-const EXTRA = { pt: { copiado: 'Copiado' }, en: { copiado: 'Copied' } };
+const EXTRA = {
+  pt: { copiado: 'Copiado', claro: 'Mudar para o tema claro', escuro: 'Mudar para o tema escuro' },
+  en: { copiado: 'Copied', claro: 'Switch to light theme', escuro: 'Switch to dark theme' }
+};
 
 const PT = {};
 const PTA = {};
@@ -129,8 +137,32 @@ function aplicarIdioma(l) {
   document.documentElement.lang = en ? 'en' : 'pt-BR';
   botoesIdioma.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
   try { localStorage.setItem('lang', l); } catch (e) { /* sem armazenamento */ }
+  rotularTema();
   medir();
 }
+
+/* ------------------------------------------------------------------ */
+/* Tema: escuro é o padrão; o claro fica salvo no navegador            */
+/* ------------------------------------------------------------------ */
+const raiz = document.documentElement;
+const btnTema = $('.tema');
+const corTema = $('meta[name="theme-color"]');
+
+function rotularTema() {
+  const claro = raiz.dataset.tema === 'claro';
+  const texto = EXTRA[idioma][claro ? 'escuro' : 'claro'];
+  btnTema.setAttribute('aria-label', texto);
+  btnTema.title = texto;
+  corTema.content = claro ? '#ffffff' : '#000000';
+}
+
+btnTema.addEventListener('click', () => {
+  const claro = raiz.dataset.tema !== 'claro';
+  if (claro) raiz.dataset.tema = 'claro';
+  else delete raiz.dataset.tema;
+  try { localStorage.setItem('tema', claro ? 'claro' : 'escuro'); } catch (e) { /* sem armazenamento */ }
+  rotularTema();
+});
 
 botoesIdioma.forEach((b) => b.addEventListener('click', () => aplicarIdioma(b.dataset.lang)));
 
@@ -140,20 +172,21 @@ botoesIdioma.forEach((b) => b.addEventListener('click', () => aplicarIdioma(b.da
 const progresso = $('.progresso');
 const links = $$('.menu a');
 const secoes = ['sobre', 'habilidades', 'projetos', 'experiencia', 'formacao', 'contato'].map((id) => document.getElementById(id));
-const heroFoto = $('.hero-foto img');
 
 const trilho = $('#foco-trilho');
-const cenaEl = $('.foco-cena');
 const paineis = $$('.foco-painel');
 const guia = $$('.foco-guia button');
-const reserva = $$('.foco-reserva img:not(.reserva-selo)');
-const reservaSelo = $('.reserva-selo');
+const itens = $$('.cena-item');
+const selo = $('.cena-selo');
 const N = paineis.length;
 const IDX_PBI = 2; // posição do bloco Power BI e Fabric (recebe a insígnia da PL-300)
+const PAUSA = 1.5; // rolagem extra parada no Power BI, para a insígnia entrar com calma
+const PASSOS = N - 1 + PAUSA;
 
 const hTrilho = $('#h-trilho');
 const hPista = $('#h-pista');
-const hBarra = $('.h-barra span');
+const hPalco = $('.h-palco');
+const hBarra = $('.h-barra .cheia');
 const projetos = $$('.projeto');
 
 const lt = $('#lt');
@@ -163,8 +196,7 @@ const empregosLt = $$('.lt .emprego');
 /* Estado e laço de animação                                           */
 /* ------------------------------------------------------------------ */
 const FIM_PALCO = 0.9; // fração da rolagem em que a última tecnologia chega ao centro
-const estado = { ps: 0, f: 0, lin: 0, b: 0, primeira: true };
-let cena3d = null;
+const estado = { ps: 0, f: 0, b: 0, primeira: true };
 let pendente = false;
 let ultimoT = 0;
 let hExtra = 0;
@@ -177,12 +209,14 @@ function agendar() {
   }
 }
 
-// Cada tecnologia fica parada no centro antes de passar para a próxima
+// Cada tecnologia fica parada no centro antes de passar para a próxima.
+// No Power BI há uma pausa maior: primeiro os logos, depois a insígnia.
 function calcularFoco(p) {
-  const lin = clamp(p / FIM_PALCO) * (N - 1);
+  const u = clamp(p / FIM_PALCO) * PASSOS;
+  const lin = u <= IDX_PBI ? u : Math.max(IDX_PBI, u - PAUSA);
   const i = Math.min(Math.floor(lin), N - 2);
-  const fr = lin - i;
-  return { lin, f: i + suave(0.2, 0.8, fr) };
+  const b = suave(0.15, 0.7, (u - IDX_PBI) / PAUSA);
+  return { b, f: i + suave(0.2, 0.8, lin - i) };
 }
 
 function frame(t) {
@@ -195,8 +229,6 @@ function frame(t) {
 
   progresso.style.setProperty('--prog', clamp(y / Math.max(1, doc.scrollHeight - vh)).toFixed(4));
 
-  if (!reduzir && heroFoto && y < vh) heroFoto.style.transform = `translateY(${(y * 0.08).toFixed(1)}px)`;
-
   // Palco de habilidades
   const r = trilho.getBoundingClientRect();
   const p = clamp(-r.top / Math.max(1, r.height - vh));
@@ -205,11 +237,9 @@ function frame(t) {
   if (Math.abs(p - estado.ps) < 0.0005) estado.ps = p;
   estado.primeira = false;
 
-  const { lin, f } = calcularFoco(estado.ps);
+  const { b: certificacao, f } = calcularFoco(estado.ps);
   estado.f = f;
-  estado.lin = lin;
-  // Certificação: aparece no bloco do Power BI e Fabric depois de rolar um pouco com ele no centro
-  estado.b = suave(IDX_PBI - 0.03, IDX_PBI + 0.17, lin);
+  estado.b = certificacao;
 
   const focoVisivel = r.bottom > 0 && r.top < vh;
   if (focoVisivel) {
@@ -224,28 +254,28 @@ function frame(t) {
     if (ativo !== fAnterior) {
       fAnterior = ativo;
       guia.forEach((b, j) => b.setAttribute('aria-current', String(j === ativo)));
+      paineis.forEach((el, j) => el.classList.toggle('atual', j === ativo));
     }
 
-    if (cena3d) {
-      cena3d.render(estado, t);
-    } else {
-      reserva.forEach((img, j) => {
-        const d = j - f;
-        const ad = Math.abs(d);
-        const esc = lerp(1, 0.62, suave(0, 1, ad));
-        const op = 1 - 0.65 * suave(0, 1, ad);
-        const tr = `translate(-50%, -50%) translateX(${(d * 62).toFixed(1)}%)`;
-        img.style.transform = `${tr} scale(${esc.toFixed(3)})`;
-        img.style.opacity = String(op);
-        img.style.visibility = ad > 2.4 ? 'hidden' : 'visible';
-        if (j === IDX_PBI) {
-          img.style.filter = `brightness(${(1 - 0.55 * estado.b).toFixed(3)})`;
-          reservaSelo.style.transform = `${tr} scale(${(esc * (1.25 - 0.25 * estado.b)).toFixed(3)})`;
-          reservaSelo.style.opacity = String(estado.b * op);
-          reservaSelo.style.visibility = ad > 2.4 ? 'hidden' : 'visible';
-        }
-      });
-    }
+    // Logos planos: o atual no centro, os vizinhos menores e apagados.
+    // No Power BI e Fabric, os logos dão lugar à insígnia da PL-300.
+    const passo = itens[0].offsetWidth * 0.88; // mesma distância para os logos e para a insígnia
+    itens.forEach((el, j) => {
+      const d = j - f;
+      const ad = Math.abs(d);
+      const perto = suave(0, 1, ad);
+      const esc = lerp(1, 0.5, perto);
+      const op = lerp(1, 0.3, perto) * (1 - clamp(ad - 1.4));
+      const tr = `translate(-50%, -50%) translateX(${(d * passo).toFixed(1)}px)`;
+      const b = j === IDX_PBI ? estado.b : 0;
+      el.style.transform = `${tr} scale(${(esc * (1 - 0.1 * b)).toFixed(3)})`;
+      el.style.opacity = (op * (1 - b)).toFixed(3);
+      if (j === IDX_PBI) {
+        selo.style.transform = `${tr} scale(${(esc * (0.9 + 0.1 * b)).toFixed(3)})`;
+        selo.style.opacity = (op * b).toFixed(3);
+        selo.style.visibility = op * b > 0.001 ? 'visible' : 'hidden';
+      }
+    });
   }
 
   // Projetos: rolagem horizontal guiada pela vertical
@@ -254,7 +284,8 @@ function frame(t) {
     const tot = hr.height - vh;
     const hp = tot > 0 ? clamp(-hr.top / tot) : 0;
     hPista.style.transform = `translate3d(${(-hp * hExtra).toFixed(1)}px, 0, 0)`;
-    hBarra.style.transform = `scaleX(${hp.toFixed(4)})`;
+    hBarra.style.strokeDashoffset = (1 - hp).toFixed(4);
+    hPalco.style.backgroundPositionX = `${(18 - hp * hExtra).toFixed(1)}px`; // o quadro anda junto com os cartões
     if (hr.bottom > 0 && hr.top < vh) {
       const w = window.innerWidth;
       projetos.forEach((c) => {
@@ -277,7 +308,7 @@ function frame(t) {
   links.forEach((l) => l.classList.toggle('ativo', l.getAttribute('href') === `#${atual}`));
 
   const suavizando = Math.abs(p - estado.ps) > 0.0005;
-  if (suavizando || (focoVisivel && cena3d && !reduzir)) agendar();
+  if (suavizando) agendar();
 }
 
 function medir() {
@@ -295,13 +326,57 @@ medir();
 agendar();
 
 /* ------------------------------------------------------------------ */
+/* Traço à mão: contorno dos cartões e linha do tempo                  */
+/* ------------------------------------------------------------------ */
+function sorteio(semente) {
+  let s = semente * 7919 + 13;
+  return (v) => { s = (s * 16807) % 2147483647; return (s / 2147483647 - 0.5) * 2 * v; };
+}
+
+function contorno(w, h, j) {
+  const r = 14;
+  let d = '';
+  for (let volta = 0; volta < 2; volta++) {
+    const p = (x, y, f = 1.3) => `${(x + j(f)).toFixed(1)} ${(y + j(f)).toFixed(1)}`;
+    d += `M${p(r, 0)}Q${p(w / 2, 0, 2.6)} ${p(w - r, 0)}Q${p(w, 0)} ${p(w, r)}`
+      + `Q${p(w, h / 2, 2.6)} ${p(w, h - r)}Q${p(w, h)} ${p(w - r, h)}`
+      + `Q${p(w / 2, h, 2.6)} ${p(r, h)}Q${p(0, h)} ${p(0, h - r)}`
+      + `Q${p(0, h / 2, 2.6)} ${p(0, r)}Q${p(0, 0)} ${p(r + 3, 0)}`;
+  }
+  return d;
+}
+
+function riscoVertical(h, j) {
+  let d = 'M4 0';
+  const n = Math.max(2, Math.round(h / 90));
+  for (let i = 1; i <= n; i++) d += `Q${(4 + j(2.4)).toFixed(1)} ${(h * (i - 0.5) / n).toFixed(1)} ${(4 + j(1)).toFixed(1)} ${(h * i / n).toFixed(1)}`;
+  return d;
+}
+
+const ltLinha = $('.lt-linha');
+const observadorTraco = new ResizeObserver((entradas) => entradas.forEach(({ target: el }) => {
+  if (el === lt) {
+    const d = riscoVertical(ltLinha.clientHeight, sorteio(5));
+    $$('path', ltLinha).forEach((c) => c.setAttribute('d', d));
+  } else {
+    $('.traco path', el).setAttribute('d', contorno(el.offsetWidth, el.offsetHeight, sorteio(Number(el.dataset.semente))));
+  }
+}));
+$$('.rabisco').forEach((el, i) => {
+  el.dataset.semente = i + 1;
+  el.insertAdjacentHTML('beforeend', '<svg class="traco" aria-hidden="true"><path/></svg>');
+  observadorTraco.observe(el);
+});
+observadorTraco.observe(lt);
+
+/* ------------------------------------------------------------------ */
 /* Guia: ir direto para uma tecnologia                                 */
 /* ------------------------------------------------------------------ */
 guia.forEach((b, i) => {
   b.addEventListener('click', () => {
     const r = trilho.getBoundingClientRect();
     const total = r.height - window.innerHeight;
-    const p = FIM_PALCO * (i / (N - 1));
+    const p = FIM_PALCO * ((i > IDX_PBI ? i + PAUSA : i) / PASSOS);
     window.scrollTo({ top: window.scrollY + r.top + p * total + 1, behavior: reduzir ? 'auto' : 'smooth' });
   });
 });
@@ -315,7 +390,7 @@ $$('a[href^="#"]').forEach((a) => {
     if (!alvo) return;
     e.preventDefault();
     window.scrollTo({ top: alvo.getBoundingClientRect().top + window.scrollY, behavior: 'auto' });
-    estado.primeira = true; // o palco 3D assume a nova posição sem animar o caminho
+    estado.primeira = true; // o palco assume a nova posição sem animar o caminho
     try { history.replaceState(null, '', a.getAttribute('href')); } catch (err) { /* ignora */ }
     agendar();
   });
@@ -406,224 +481,6 @@ btnCopiar.addEventListener('click', async () => {
     btnCopiar.classList.remove('feito');
   }, 1800);
 });
-
-/* ------------------------------------------------------------------ */
-/* Cena 3D                                                             */
-/* ------------------------------------------------------------------ */
-async function carregarThree() {
-  const fontes = [
-    'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js',
-    'https://unpkg.com/three@0.160.0/build/three.module.js'
-  ];
-  for (const url of fontes) {
-    try { return await import(url); } catch (e) { /* tenta a próxima */ }
-  }
-  return null;
-}
-
-function carregarImg(src) {
-  return new Promise((resolve) => {
-    const img = new Image();
-    img.onload = () => resolve(img);
-    img.onerror = () => resolve(null);
-    img.src = src;
-  });
-}
-
-async function criarCena(THREE) {
-  const cont = $('.foco-canvas');
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  cont.appendChild(renderer.domElement);
-
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 80);
-
-  const grupos3d = [['pg'], ['py'], ['pbi', 'fabric'], ['xl'], ['cc']];
-  const imgs = await Promise.all(grupos3d.map((g) => Promise.all(g.map((k) => carregarImg(LOGO[k])))));
-  const imgSelo = await carregarImg(LOGO.selo);
-
-  // Cartão com cantos arredondados e espessura
-  const W = 2.4, R = 0.3, D = 0.16;
-  const x0 = -W / 2, y0 = -W / 2, x1 = W / 2, y1 = W / 2;
-  const forma = new THREE.Shape();
-  forma.moveTo(x0 + R, y0);
-  forma.lineTo(x1 - R, y0);
-  forma.quadraticCurveTo(x1, y0, x1, y0 + R);
-  forma.lineTo(x1, y1 - R);
-  forma.quadraticCurveTo(x1, y1, x1 - R, y1);
-  forma.lineTo(x0 + R, y1);
-  forma.quadraticCurveTo(x0, y1, x0, y1 - R);
-  forma.lineTo(x0, y0 + R);
-  forma.quadraticCurveTo(x0, y0, x0 + R, y0);
-  const geo = new THREE.ExtrudeGeometry(forma, { depth: D, bevelEnabled: false, curveSegments: 10 });
-  geo.translate(0, 0, -D / 2);
-  const pos = geo.attributes.position;
-  const uv = geo.attributes.uv;
-  for (let k = 0; k < pos.count; k++) uv.setXY(k, pos.getX(k) / W + 0.5, pos.getY(k) / W + 0.5);
-  uv.needsUpdate = true;
-
-  const lateral = new THREE.MeshBasicMaterial({ color: 0x3a3d40 });
-  const aniso = renderer.capabilities.getMaxAnisotropy();
-
-  function comTextura(tela) {
-    // Abrindo o arquivo direto do disco, o navegador pode bloquear as imagens locais no WebGL.
-    // Nesse caso a cena é descartada e a versão simples continua valendo.
-    try { tela.getContext('2d').getImageData(0, 0, 1, 1); } catch (e) { throw new Error('imagens bloqueadas neste modo'); }
-    const tx = new THREE.CanvasTexture(tela);
-    tx.colorSpace = THREE.SRGBColorSpace;
-    tx.anisotropy = aniso;
-    return tx;
-  }
-
-  function texturaCartao(lista) {
-    const tela = document.createElement('canvas');
-    tela.width = tela.height = 512;
-    const g = tela.getContext('2d');
-    g.fillStyle = '#f1f1ee';
-    g.fillRect(0, 0, 512, 512);
-    const caixa = lista.length === 1 ? 300 : 196;
-    const total = lista.length * caixa + (lista.length - 1) * 28;
-    lista.forEach((img, k) => {
-      if (!img) return;
-      const w0 = img.naturalWidth || 1, h0 = img.naturalHeight || 1;
-      const esc = caixa / Math.max(w0, h0);
-      const w = w0 * esc, h = h0 * esc;
-      const cx = (512 - total) / 2 + caixa / 2 + k * (caixa + 28);
-      g.drawImage(img, cx - w / 2, 256 - h / 2, w, h);
-    });
-    return comTextura(tela);
-  }
-
-  const tiles = grupos3d.map((g, i) => {
-    const mat = new THREE.MeshBasicMaterial({ map: texturaCartao(imgs[i]) });
-    const malha = new THREE.Mesh(geo, [mat, lateral]);
-    scene.add(malha);
-    return { malha, mat };
-  });
-
-  // Insígnia da certificação por cima do bloco do Power BI e Fabric
-  const telaSelo = document.createElement('canvas');
-  telaSelo.width = telaSelo.height = 512;
-  if (imgSelo) telaSelo.getContext('2d').drawImage(imgSelo, 0, 0, 512, 512);
-  const matSelo = new THREE.MeshBasicMaterial({ map: comTextura(telaSelo), transparent: true, depthWrite: false });
-  const malhaSelo = new THREE.Mesh(new THREE.PlaneGeometry(1.75, 1.75), matSelo);
-  malhaSelo.position.set(0, 0.02, D / 2 + 0.03);
-  malhaSelo.visible = false;
-  tiles[IDX_PBI].malha.add(malhaSelo);
-
-  // Marca de check no canto da insígnia
-  const telaCheck = document.createElement('canvas');
-  telaCheck.width = telaCheck.height = 256;
-  const gc = telaCheck.getContext('2d');
-  gc.beginPath();
-  gc.arc(128, 128, 118, 0, Math.PI * 2);
-  gc.fillStyle = '#2ea043';
-  gc.fill();
-  gc.lineWidth = 12;
-  gc.strokeStyle = '#f1f1ee';
-  gc.stroke();
-  gc.beginPath();
-  gc.moveTo(72, 134);
-  gc.lineTo(113, 175);
-  gc.lineTo(188, 88);
-  gc.lineWidth = 26;
-  gc.lineCap = 'round';
-  gc.lineJoin = 'round';
-  gc.strokeStyle = '#ffffff';
-  gc.stroke();
-  const matCheck = new THREE.MeshBasicMaterial({ map: comTextura(telaCheck), transparent: true, depthWrite: false });
-  const malhaCheck = new THREE.Mesh(new THREE.PlaneGeometry(0.4, 0.4), matCheck);
-  malhaCheck.position.set(0.6, -0.62, D / 2 + 0.06);
-  malhaCheck.visible = false;
-  tiles[IDX_PBI].malha.add(malhaCheck);
-
-  let SP = 3;
-  function ajustar() {
-    const w = cont.clientWidth, h = cont.clientHeight;
-    if (!w || !h) return;
-    renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-    const visH = Math.max(4.7, 4.5 / camera.aspect);
-    camera.position.set(0, 0, visH / (2 * tan));
-    camera.updateProjectionMatrix();
-    SP = clamp(visH * camera.aspect * 0.42, 2.2, 3.1);
-    agendar();
-  }
-  new ResizeObserver(ajustar).observe(cont);
-  ajustar();
-
-  const ptr = { x: 0, y: 0, tx: 0, ty: 0 };
-  const palco = cenaEl.parentElement;
-  palco.addEventListener('pointermove', (e) => {
-    const r = cenaEl.getBoundingClientRect();
-    ptr.tx = clamp(((e.clientX - r.left) / r.width - 0.5) * 2, -1, 1);
-    ptr.ty = clamp(((e.clientY - r.top) / r.height - 0.5) * 2, -1, 1);
-  });
-  palco.addEventListener('pointerleave', () => { ptr.tx = 0; ptr.ty = 0; });
-
-  function render(est, t) {
-    const s = t / 1000;
-    ptr.x += (ptr.tx - ptr.x) * 0.08;
-    ptr.y += (ptr.ty - ptr.y) * 0.08;
-
-    tiles.forEach(({ malha, mat }, i) => {
-      const d = i - est.f;
-      const ad = Math.abs(d);
-      const frente = 1 - clamp(ad);
-      const afast = suave(0, 1, ad);
-      const brilho = 1 - 0.62 * afast;
-
-      malha.position.set(
-        d * SP,
-        -0.16 * clamp(ad, 0, 1.5) + (reduzir ? 0 : Math.sin(s * 1.1 + i * 1.7) * 0.07 * (0.4 + frente)),
-        -clamp(ad, 0, 2) * 1.3
-      );
-      malha.rotation.set(
-        ptr.y * 0.3 * frente,
-        -clamp(d, -1.6, 1.6) * 0.55 + ptr.x * 0.45 * frente,
-        d * 0.05
-      );
-      malha.scale.setScalar(lerp(1, 0.6, afast));
-      malha.visible = ad < 2.7;
-
-      // O bloco do Power BI e Fabric escurece quando a certificação aparece
-      mat.color.setScalar(i === IDX_PBI ? brilho * (1 - 0.6 * est.b) : brilho);
-    });
-
-    const b = est.b;
-    malhaSelo.visible = b > 0.001;
-    malhaCheck.visible = b > 0.35;
-    if (malhaSelo.visible) {
-      matSelo.opacity = b;
-      matSelo.color.setScalar(1 - 0.62 * suave(0, 1, Math.abs(IDX_PBI - est.f)));
-      malhaSelo.scale.setScalar(reduzir ? 1 : 1 + (1 - b) * 0.9);
-      malhaSelo.rotation.z = reduzir ? 0 : (1 - b) * 0.45;
-    }
-    if (malhaCheck.visible) {
-      const c = clamp((b - 0.35) / 0.65);
-      matCheck.opacity = c;
-      matCheck.color.setScalar(1 - 0.62 * suave(0, 1, Math.abs(IDX_PBI - est.f)));
-      malhaCheck.scale.setScalar(Math.max(0.001, reduzir ? 1 : easeOutBack(c)));
-    }
-
-    renderer.render(scene, camera);
-  }
-
-  return { render };
-}
-
-carregarThree()
-  .then((THREE) => (THREE ? criarCena(THREE) : null))
-  .then((c) => {
-    if (!c) return;
-    cena3d = c;
-    cenaEl.classList.remove('sem3d');
-    agendar();
-  })
-  .catch(() => { /* a versão sem 3D continua funcionando */ });
 
 /* ------------------------------------------------------------------ */
 /* Idioma inicial                                                      */
