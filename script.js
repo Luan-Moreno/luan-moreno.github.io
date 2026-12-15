@@ -22,7 +22,7 @@ function suave(a, b, v) {
 $$('[data-logo]').forEach((el) => { el.src = LOGO[el.dataset.logo]; });
 
 /* ------------------------------------------------------------------ */
-/* Idioma (PT é o texto que já está no HTML; EN fica aqui)             */
+/* Idioma (PT é o texto que já está no HTML; EN e ES ficam aqui)       */
 /* ------------------------------------------------------------------ */
 const EN = {
   titulo: 'Luan Moreno | AI Data Analyst',
@@ -106,9 +106,94 @@ const EN = {
   mini_leg: 'Purchase conversion of the retail website, base 100 index',
   cefr_leg: 'CEFR level B2, independent user'
 };
+const ES = {
+  titulo: 'Luan Moreno | AI Data Analyst',
+  meta_desc: 'AI Data Analyst graduado en Ciencias de la Computación, enfocado en modelado de datos, ETL/ELT y modelos semánticos en Power BI y Microsoft Fabric.',
+  menu_aria: 'Secciones',
+  menu_sobre: 'Sobre mí',
+  menu_hab: 'Habilidades',
+  menu_proj: 'Proyectos',
+  menu_exp: 'Experiencia',
+  menu_contato: 'Contacto',
+  foto_alt: 'Retrato de Luan Moreno',
+  g_acessos: 'visitas',
+  g_vendas: 'ventas',
+  g_revenda: 'reventa',
+  g_distribuicao: 'distribución',
+  frase_a: 'Entran datos.',
+  frase_b: 'Salen respuestas.',
+  ver_projetos: 'Ver proyectos',
+  hero_p1: 'Graduado en Ciencias de la Computación por la FEI, trabajo con modelado de datos, transformación (ETL/ELT) y modelos semánticos en Power BI y Microsoft Fabric.',
+  hero_p2: 'Trabajé en consultoría de datos para clientes de distintos sectores, desde el levantamiento de requisitos hasta el soporte de dashboards en producción, y uso IA en el día a día para acelerar el desarrollo.',
+  hab_titulo: 'Habilidades técnicas',
+  sql_p: 'Consultas, modelado y ETL/ELT en PostgreSQL, SQL Server y MySQL.',
+  pbi_t: 'Power BI y Fabric',
+  pbi_p: 'Modelos semánticos, DAX y soporte de informes en producción. En Fabric, organización de workspaces y prácticas de gobernanza.',
+  selo_txt: 'Certificación Microsoft PL-300, Power BI Data Analyst Associate',
+  py_p: 'Extracción, limpieza y consolidación de datos en varios formatos, y automatización de informes.',
+  xl_p: 'Limpieza y consolidación de datos y análisis para proyectos de consultoría.',
+  cc_t: 'IA con Claude Code',
+  cc_p: 'IA generativa en el día a día para agilizar el desarrollo y el mantenimiento de los proyectos de BI.',
+  guia_aria: 'Ir a una tecnología',
+  proj_titulo: 'Proyectos',
+  p1_t: 'Análisis de emociones en redes sociales',
+  p1_d: 'Dashboard de análisis de sentimientos y emociones en publicaciones de redes sociales, con clasificación por perfil demográfico de los usuarios. Usa un modelo de clasificación de emociones aplicado a datos reales.',
+  p2_t: 'Dashboard comercial para una librería',
+  p2_d: 'Visión de la operación de una librería, con ventas, catálogo, clientes y visitas al sitio web en un mismo panel. Incluye el análisis del embudo completo, desde la visita al sitio hasta la venta.',
+  p3_t: 'Histórico de combustibles en Brasil',
+  p3_d: 'Análisis de los precios de combustibles entre 2013 y 2020, comparando precio de distribución, reventa y margen promedio, con la variación por producto y período.',
+  ver_github: 'Ver en GitHub',
+  exp_titulo: 'Experiencia profesional',
+  ab_data: 'Presente',
+  ab_t: '¡Tu empresa puede estar aquí!',
+  ab_cargo: 'Disponible para nuevas oportunidades en datos, en remoto o en Ribeirão Preto, Brasil.',
+  ab_link: 'Hablemos',
+  dr_data: 'Jul 2026 a dic 2026',
+  dr_cargo: 'AI Data Analyst, consultoría de datos',
+  dr1: 'Trabajé directamente con clientes en el levantamiento de requisitos, traduciendo necesidades de negocio en soluciones analíticas.',
+  dr2: 'Desarrollé soluciones en Power BI para distintos clientes, usando IA para agilizar el desarrollo y el mantenimiento de los proyectos.',
+  dr3: 'Realicé el modelado y la optimización de modelos semánticos, mejorando la organización, el rendimiento y la integración de datos de distintas fuentes.',
+  dr4: 'Me encargué del soporte de informes en producción: actualizaciones, control de accesos, investigación de inconsistencias y resolución de problemas.',
+  dr5: 'Trabajé en Microsoft Fabric, contribuyendo a la organización de los workspaces y a las prácticas de gobernanza.',
+  dr6: 'Automaticé el control de fletes de un cliente en Power BI, eliminando <span class="contador" data-alvo="60" data-prefixo="+" data-sufixo="">+60</span> horas mensuales de trabajo manual.',
+  mini2_aria: 'Trabajo manual en el control de fletes: más de 60 horas al mes antes, casi cero después',
+  mini2_leg: 'Horas mensuales de trabajo manual en el control de fletes',
+  am_data: 'Dic 2024 a jul 2025',
+  am_cargo: 'Becario en Datos e IA',
+  am1: 'Extraje, limpié y consolidé datos en diversos formatos (contratos, archivos estructurados y JSON) con Python y Excel, con apoyo de recursos de GCP, en proyectos de consultoría para retail e industria en América Latina.',
+  am2: 'Desarrollé dashboards interactivos en Power BI y presentaciones ejecutivas en PowerPoint para stakeholders y clientes.',
+  am3: 'Realicé análisis de SEO y CRO que aumentaron un <span class="contador" data-alvo="21">21%</span> la conversión de compra de un sitio de retail en 1 mes.',
+  mini_aria: 'Conversión de compra: índice 100 antes y 121 después',
+  mini_antes: 'Antes',
+  mini_depois: 'Después',
+  mini_leg: 'Conversión de compra del sitio de retail, índice base 100',
+  edu_titulo: 'Formación',
+  aba_fei_data: '2022 a 2025',
+  fei_curso: 'Grado en Ciencias de la Computación',
+  aba_alura_data: 'Complementaria',
+  alura_sub: 'Formación práctica en Data Science',
+  alura_cursos: 'cursos',
+  alura_horas: 'horas',
+  chip_modelagem: 'Modelado de datos',
+  chip_estatistica: 'Estadística',
+  aba_ing_data: 'Idiomas',
+  ing_t: 'Inglés B2',
+  ing_sub: 'Certificado TOEFL',
+  cefr_leg: 'Nivel B2 del MCER, usuario independiente',
+  contato_titulo: 'Contacto',
+  contato_txt: 'Para propuestas de trabajo, ideas o una conversación sobre proyectos de datos, escríbeme.',
+  copiar: 'Copiar e-mail',
+  rotulo_cv: 'Currículum',
+  ct_linkedin: 'Trayectoria profesional',
+  ct_github: 'Proyectos de Power BI y ciencia de datos',
+  ct_cv: 'Versión completa en PDF (inglés)'
+};
+const TRAD = { en: EN, es: ES };
+
 const EXTRA = {
   pt: { copiado: 'Copiado', claro: 'Mudar para o tema claro', escuro: 'Mudar para o tema escuro' },
-  en: { copiado: 'Copied', claro: 'Switch to light theme', escuro: 'Switch to dark theme' }
+  en: { copiado: 'Copied', claro: 'Switch to light theme', escuro: 'Switch to dark theme' },
+  es: { copiado: 'Copiado', claro: 'Cambiar al tema claro', escuro: 'Cambiar al tema oscuro' }
 };
 
 const PT = {};
@@ -122,19 +207,21 @@ let idioma = 'pt';
 
 function aplicarIdioma(l) {
   idioma = l;
-  const en = l === 'en';
+  const dic = TRAD[l] || {};
   $$('[data-i18n]').forEach((el) => {
     const k = el.dataset.i18n;
-    el.innerHTML = en && EN[k] !== undefined ? EN[k] : PT[k];
+    el.innerHTML = dic[k] !== undefined ? dic[k] : PT[k];
   });
   $$('[data-i18n-attrs]').forEach((el) => paresAttr(el).forEach(([a, k]) => {
-    el.setAttribute(a, en && EN[k] !== undefined ? EN[k] : PTA[k]);
+    el.setAttribute(a, dic[k] !== undefined ? dic[k] : PTA[k]);
   }));
+  // Currículo: PT abre o CV em português; EN e ES abrem a versão em inglês (sem PDF em espanhol por enquanto)
   $$('[data-href-en]').forEach((a) => {
     if (!a.dataset.hrefPt) a.dataset.hrefPt = a.getAttribute('href');
-    a.setAttribute('href', en ? a.dataset.hrefEn : a.dataset.hrefPt);
+    const alvo = l === 'pt' ? a.dataset.hrefPt : (a.dataset[l === 'es' ? 'hrefEs' : 'hrefEn'] || a.dataset.hrefEn);
+    a.setAttribute('href', alvo);
   });
-  document.documentElement.lang = en ? 'en' : 'pt-BR';
+  document.documentElement.lang = { pt: 'pt-BR', en: 'en', es: 'es' }[l];
   botoesIdioma.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
   try { localStorage.setItem('lang', l); } catch (e) { /* sem armazenamento */ }
   rotularTema();
@@ -477,7 +564,7 @@ btnCopiar.addEventListener('click', async () => {
   btnCopiar.classList.add('feito');
   setTimeout(() => {
     rotulo.dataset.i18n = 'copiar';
-    rotulo.innerHTML = idioma === 'en' ? EN.copiar : PT.copiar;
+    rotulo.innerHTML = (TRAD[idioma] && TRAD[idioma].copiar) || PT.copiar;
     btnCopiar.classList.remove('feito');
   }, 1800);
 });
@@ -490,8 +577,9 @@ btnCopiar.addEventListener('click', async () => {
   try {
     const url = new URLSearchParams(window.location.search).get('lang');
     const salvo = localStorage.getItem('lang');
-    if (url === 'en' || url === 'pt') l = url;
-    else if (salvo === 'en' || salvo === 'pt') l = salvo;
+    const validos = ['pt', 'en', 'es'];
+    if (validos.includes(url)) l = url;
+    else if (validos.includes(salvo)) l = salvo;
   } catch (e) { /* mantém PT */ }
   aplicarIdioma(l);
 })();
