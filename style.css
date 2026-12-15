@@ -209,6 +209,7 @@ h3 { font-size: 1.5rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.
 .idioma button:hover { color: var(--texto); }
 .idioma button[aria-pressed="true"] { background: var(--texto); color: var(--inverso); }
 .idioma button:focus-visible { border-radius: var(--raio-total); }
+.idioma-sigla { display: none; }
 
 /* SEÇÕES COMUNS */
 .secao {
@@ -782,6 +783,8 @@ html:not(.js) .rabisco { border: 1px solid var(--traco); }
   .idioma { padding: 3px; }
   .idioma-icone { display: none; }
   .idioma button { padding: 4px 10px; font-size: 0.8125rem; }
+  .idioma-nome { display: none; }
+  .idioma-sigla { display: inline; }
 
   .secao { padding-top: calc(var(--altura-menu) + 14px); } /* o título não fica atrás do menu */
 
@@ -853,4 +856,10 @@ html:not(.js) .rabisco { border: 1px solid var(--traco); }
   .foco-cena { height: 28vh; }
   .cena-item { width: min(50%, 24vh); }
   .cena-selo { width: min(30%, 15vh); }
+}
+
+/* Celulares estreitos: o menu cabe em uma linha também em espanhol */
+@media (max-width: 400px) {
+  .menu { gap: 2px 4px; }
+  .menu a { font-size: 0.78rem; }
 }
