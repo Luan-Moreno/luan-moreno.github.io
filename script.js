@@ -25,8 +25,9 @@ $$('[data-logo]').forEach((el) => { el.src = LOGO[el.dataset.logo]; });
 /* Idioma (PT é o texto que já está no HTML; EN e ES ficam aqui)       */
 /* ------------------------------------------------------------------ */
 const EN = {
-  titulo: 'Luan Moreno | AI Data Analyst',
-  meta_desc: 'AI Data Analyst with a Computer Science degree, focused on data modeling, ETL/ELT and semantic models in Power BI and Microsoft Fabric.',
+  titulo: 'Luan Moreno | Data Analyst',
+  nome_cargo: 'Luan Moreno, Data Analyst',
+  meta_desc: 'Data Analyst with a Computer Science degree, focused on data modeling, ETL/ELT and semantic models in Power BI and Microsoft Fabric.',
   menu_aria: 'Sections',
   menu_sobre: 'About',
   menu_hab: 'Skills',
@@ -63,7 +64,7 @@ const EN = {
   ver_github: 'View on GitHub',
   exp_titulo: 'Professional experience',
   dr_data: 'Jul 2026 to Dec 2026',
-  dr_cargo: 'AI Data Analyst, data consulting',
+  dr_cargo: 'Data Analyst, data consulting',
   dr1: 'I worked directly with clients on requirements gathering, turning business demands into analytical solutions.',
   dr2: 'I built Power BI solutions for different clients, using AI to speed up the development and maintenance of the projects.',
   dr3: 'I modeled and optimized semantic models, improving organization, performance and integration of data from different sources.',
@@ -107,8 +108,9 @@ const EN = {
   cefr_leg: 'CEFR level B2, independent user'
 };
 const ES = {
-  titulo: 'Luan Moreno | AI Data Analyst',
-  meta_desc: 'AI Data Analyst graduado en Ciencias de la Computación, enfocado en modelado de datos, ETL/ELT y modelos semánticos en Power BI y Microsoft Fabric.',
+  titulo: 'Luan Moreno | Analista de Datos',
+  nome_cargo: 'Luan Moreno, Analista de Datos',
+  meta_desc: 'Analista de Datos graduado en Ciencias de la Computación, enfocado en modelado de datos, ETL/ELT y modelos semánticos en Power BI y Microsoft Fabric.',
   menu_aria: 'Secciones',
   menu_sobre: 'Sobre mí',
   menu_hab: 'Habilidades',
@@ -149,7 +151,7 @@ const ES = {
   ab_cargo: 'Disponible para nuevas oportunidades en datos, en remoto o en Ribeirão Preto, Brasil.',
   ab_link: 'Hablemos',
   dr_data: 'Jul 2026 a dic 2026',
-  dr_cargo: 'AI Data Analyst, consultoría de datos',
+  dr_cargo: 'Analista de Datos, consultoría de datos',
   dr1: 'Trabajé directamente con clientes en el levantamiento de requisitos, traduciendo necesidades de negocio en soluciones analíticas.',
   dr2: 'Desarrollé soluciones en Power BI para distintos clientes, usando IA para agilizar el desarrollo y el mantenimiento de los proyectos.',
   dr3: 'Realicé el modelado y la optimización de modelos semánticos, mejorando la organización, el rendimiento y la integración de datos de distintas fuentes.',
