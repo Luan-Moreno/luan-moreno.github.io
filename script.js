@@ -188,7 +188,7 @@ const ES = {
   rotulo_cv: 'Currículum',
   ct_linkedin: 'Trayectoria profesional',
   ct_github: 'Proyectos de Power BI y ciencia de datos',
-  ct_cv: 'Versión completa en PDF (inglés)'
+  ct_cv: 'Versión completa en PDF'
 };
 const TRAD = { en: EN, es: ES };
 
@@ -217,7 +217,7 @@ function aplicarIdioma(l) {
   $$('[data-i18n-attrs]').forEach((el) => paresAttr(el).forEach(([a, k]) => {
     el.setAttribute(a, dic[k] !== undefined ? dic[k] : PTA[k]);
   }));
-  // Currículo: PT abre o CV em português; EN e ES abrem a versão em inglês (sem PDF em espanhol por enquanto)
+  // Currículo: cada idioma abre o PDF na própria língua (data-href-en / data-href-es)
   $$('[data-href-en]').forEach((a) => {
     if (!a.dataset.hrefPt) a.dataset.hrefPt = a.getAttribute('href');
     const alvo = l === 'pt' ? a.dataset.hrefPt : (a.dataset[l === 'es' ? 'hrefEs' : 'hrefEn'] || a.dataset.hrefEn);
