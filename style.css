@@ -482,6 +482,40 @@ html:not(.js) .rabisco { border: 1px solid var(--traco); }
 .ilu .linha-a, .ilu .linha-b { stroke-width: 2.2; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--draw)); }
 .ilu .linha-a { stroke: var(--azul); }
 
+/* Projetos em desenvolvimento: traços que se desenham com a rolagem */
+.ilu .risco { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--draw)); }
+.ilu .risco.azul { stroke: var(--azul); stroke-width: 2.2; }
+.ilu text { opacity: clamp(0, calc(var(--draw) * 2 - 0.6), 1); }
+
+.h-sub { color: var(--texto-suave); max-width: 62ch; margin-top: 12px; }
+
+.projeto .status {
+  position: absolute;
+  top: 0;
+  left: 28px;
+  transform: translateY(-50%);
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 12px 3px 10px;
+  background: var(--superficie);
+  border: 1px dashed var(--azul);
+  border-radius: 999px;
+  color: var(--azul);
+  font-family: var(--fonte-mao);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.status-ponto { width: 8px; height: 8px; border-radius: 50%; background: var(--azul); animation: pulso-status 2s ease-in-out infinite; }
+@keyframes pulso-status { 50% { opacity: 0.3; } }
+@media (prefers-reduced-motion: reduce) { .status-ponto { animation: none; } }
+/* O subtítulo só aparece onde sobra altura; o selo de cada card já avisa */
+@media (max-height: 760px), (max-width: 900px) {
+  .h-sub { display: none; }
+}
+
 /* EXPERIÊNCIA */
 .lt { position: relative; display: grid; gap: 24px; padding-left: 48px; }
 
