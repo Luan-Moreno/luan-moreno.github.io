@@ -5,7 +5,8 @@ const LOGO = {
   "py": "logos/python.svg",
   "xl": "logos/excel.svg",
   "cc": "logos/claude-code.svg",
-  "selo": "pl-300-insignia.png"
+  "selo": "pl-300-insignia.png",
+  "selo2": "dp-600-insignia.png"
 };
 
 const reduzir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -45,6 +46,7 @@ const EN = {
   pbi_t: 'Power BI and Fabric',
   pbi_p: 'Semantic models, DAX and support of reports in production. In Fabric, workspace organization and governance practices.',
   selo_txt: 'Microsoft PL-300 certification, Power BI Data Analyst Associate',
+  selo2_txt: 'Microsoft DP-600 certification, Fabric Analytics Engineer Associate',
   py_p: 'Extraction, cleaning and consolidation of data in many formats, and report automation.',
   xl_p: 'Data cleaning and consolidation, and analysis for consulting projects.',
   cc_t: 'AI with Claude Code',
@@ -126,6 +128,7 @@ const ES = {
   pbi_t: 'Power BI y Fabric',
   pbi_p: 'Modelos semánticos, DAX y soporte de informes en producción. En Fabric, organización de workspaces y prácticas de gobernanza.',
   selo_txt: 'Certificación Microsoft PL-300, Power BI Data Analyst Associate',
+  selo2_txt: 'Certificación Microsoft DP-600, Fabric Analytics Engineer Associate',
   py_p: 'Extracción, limpieza y consolidación de datos en varios formatos, y automatización de informes.',
   xl_p: 'Limpieza y consolidación de datos y análisis para proyectos de consultoría.',
   cc_t: 'IA con Claude Code',
@@ -262,9 +265,9 @@ const trilho = $('#foco-trilho');
 const paineis = $$('.foco-painel');
 const guia = $$('.foco-guia button');
 const itens = $$('.cena-item');
-const selo = $('.cena-selo');
+const selos = $$('.cena-selo'); // PL-300 e DP-600, lado a lado
 const N = paineis.length;
-const IDX_PBI = 2; // posição do bloco Power BI e Fabric (recebe a insígnia da PL-300)
+const IDX_PBI = 2; // posição do bloco Power BI e Fabric (recebe as insígnias da PL-300 e da DP-600)
 const PAUSA = 1.5; // rolagem extra parada no Power BI, para a insígnia entrar com calma
 const PASSOS = N - 1 + PAUSA;
 
@@ -343,7 +346,7 @@ function frame(t) {
     }
 
     // Logos planos: o atual no centro, os vizinhos menores e apagados.
-    // No Power BI e Fabric, os logos dão lugar à insígnia da PL-300.
+    // No Power BI e Fabric, os logos dão lugar às insígnias da PL-300 e da DP-600.
     const passo = itens[0].offsetWidth * 0.88; // mesma distância para os logos e para a insígnia
     itens.forEach((el, j) => {
       const d = j - f;
@@ -356,9 +359,14 @@ function frame(t) {
       el.style.transform = `${tr} scale(${(esc * (1 - 0.1 * b)).toFixed(3)})`;
       el.style.opacity = (op * (1 - b)).toFixed(3);
       if (j === IDX_PBI) {
-        selo.style.transform = `${tr} scale(${(esc * (0.9 + 0.1 * b)).toFixed(3)})`;
-        selo.style.opacity = (op * b).toFixed(3);
-        selo.style.visibility = op * b > 0.001 ? 'visible' : 'hidden';
+        // A segunda insígnia entra um pouco depois da primeira
+        selos.forEach((s, k) => {
+          const bk = k === 0 ? b : clamp((b - 0.3) / 0.7);
+          const lado = selos.length > 1 ? (k === 0 ? -56 : 56) : 0;
+          s.style.transform = `${tr} translateX(${lado}%) scale(${(esc * (0.9 + 0.1 * bk)).toFixed(3)})`;
+          s.style.opacity = (op * bk).toFixed(3);
+          s.style.visibility = op * bk > 0.001 ? 'visible' : 'hidden';
+        });
       }
     });
   }
